@@ -1701,9 +1701,9 @@ body.viewer #mapBar .mb[data-mb="poi"] { display: none; }
 /* Beamer-Pult */
 .mb-bm { background: #0f172a !important; border-color: #0f172a !important; color: #fff !important; display: inline-flex; align-items: center; } #app > header #mapActs .mb-bm { background: #0f172a !important; border-color: #0f172a !important; }
 .bmled { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b; margin-right: 6px; } .mb-bm.live .bmled { background: #22c55e; box-shadow: 0 0 7px #22c55e; } .mb-bm.hold .bmled { background: #f59e0b; box-shadow: 0 0 7px #f59e0b; }
-#bmPult { position: fixed; z-index: 3700; width: min(700px, 96vw); background: #0b0e13; border: 1px solid #232b38; border-radius: 8px; padding: 8px; color: #e5e7eb; box-shadow: 0 14px 36px rgba(0, 0, 0, .5); } #bmPult[hidden] { display: none; }
+#bmPult { position: fixed; z-index: 3700; width: min(640px, 96vw); background: #0b0e13; border: 1px solid #232b38; border-radius: 8px; padding: 8px; color: #e5e7eb; box-shadow: 0 14px 36px rgba(0, 0, 0, .5); } #bmPult[hidden] { display: none; }
 .bp-t { display: flex; justify-content: space-between; font: 700 10px 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; color: #7b8a9d; margin: 2px 4px 8px; }
-.bp-grid, .bp-ctl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .bp-ctl { margin-top: 6px; } .bp-ctl > div { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3px; }
+
 .bp-tile { position: relative; background: #05080c; border: 3px solid #263142; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; } .bp-tile.live { border-color: #22c55e; box-shadow: 0 0 14px #22c55e66; } .bp-tile.hold { border-color: #f59e0b; box-shadow: 0 0 14px #f59e0b66; }
 .bp-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; } .bp-tile.hold img { filter: grayscale(.65) brightness(.75); } .bp-tile img[hidden] { display: none; }
 .bp-bars { position: absolute; inset: 0 0 40% 0; background: linear-gradient(90deg, #c0c0c0 0 14.2%, #c0c000 0 28.4%, #00c0c0 0 42.6%, #00c000 0 56.8%, #c000c0 0 71%, #c00000 0 85.2%, #0000c0 0); } .bp-nos { position: absolute; inset: 60% 0 0 0; display: grid; place-items: center; text-decoration: none; color: #94a3b8; font: 700 11px ui-monospace, monospace; letter-spacing: .2em; }
@@ -1712,7 +1712,7 @@ body.viewer #mapBar .mb[data-mb="poi"] { display: none; }
 .bp-umd { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(5, 8, 12, .82); font: 700 11px ui-monospace, monospace; letter-spacing: .08em; padding: 3px 6px; display: flex; justify-content: space-between; }
 .bp-ctl button { padding: 7px 0; text-align: center; font: 700 10px ui-monospace, monospace; background: #1c2430; border: 1px solid #334155; border-radius: 3px; color: #cbd5e1; cursor: pointer; } .bp-ctl button:hover:not(:disabled) { border-color: #7dd3fc; } .bp-ctl button.on { background: #f59e0b; color: #1b1303; border-color: #fbbf24; } .bp-ctl button:disabled { opacity: .35; cursor: default; }
 .bp-h { font-size: 11px; color: #7b8a9d; margin: 8px 4px 2px; line-height: 1.4; }
-@media (max-width: 700px) { .bp-grid { grid-template-columns: 1fr; } .bp-ctl { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .bp-grid { grid-template-columns: 1fr; } }
 body.beamerwin .leaflet-control-zoom, body.beamerwin .leaflet-control-layers { display: none !important; }
 #bmZoom .bmz-a.on { background: rgba(34, 197, 94, .55); border-color: #86efac; } #bmZoom .bmz-a { font-size: 12px; min-width: 52px; }
 
@@ -1840,6 +1840,29 @@ body.printing .clpanel, body.printing #clusterLines { display: none; }
 .cl-un { flex: none; background: #ea580c; color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 4px; padding: 1px 5px; letter-spacing: .02em; }
 #bmZoom { position: fixed; left: 10px; bottom: 44px; z-index: 5000; display: flex; gap: 4px; align-items: center; background: rgba(15, 23, 42, .82); border-radius: 10px; padding: 4px 6px; opacity: 0; pointer-events: none; transition: opacity .25s; } #bmZoom.on { opacity: 1; pointer-events: auto; }
 #bmZoom button { border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: #fff; font: 700 18px Inter, system-ui, sans-serif; min-width: 38px; height: 34px; border-radius: 7px; cursor: pointer; } #bmZoom .bmz-v { font-size: 13px; min-width: 58px; } #bmZoom button:hover { background: rgba(255,255,255,.28); }
+
+/* Zeitstrahl */
+#zsBand { position: absolute; left: 0; bottom: 0; z-index: 1150; } #zsBand:not(.open) { height: 0; } #zsBand.open { right: 0; height: 300px; background: var(--panel, #f8fafc); border-top: 3px solid #0f172a; box-shadow: 0 -8px 24px rgba(0, 0, 0, .3); } #zsBand:not(.open) #zsBody { display: none; }
+#zsTab { position: absolute; left: 24px; bottom: 100%; background: #0f172a; color: #fff; font: 700 12px Inter, system-ui, sans-serif; padding: 6px 14px; border: 0; border-radius: 7px 7px 0 0; letter-spacing: .04em; cursor: pointer; } #zsBand:not(.open) #zsTab { bottom: 0; }
+body.zs-open .leaflet-bottom, body .leaflet-bottom { bottom: var(--zsh, 0px); } .clpanel { bottom: calc(36px + var(--zsh, 0px)) !important; }
+body.beamerwin #zsBand, body.vortrag #zsBand, body.printing #zsBand { display: none; }
+.zs-host { display: flex; height: 100%; } #zsBody { height: 100%; } .zs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; } .zs-scroll { flex: 1; overflow: auto; position: relative; }
+.zs-ctl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel, #fff); font-size: 12px; } .zs-g { display: flex; align-items: center; gap: 5px; }
+.zs-st { display: inline-flex; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; } .zs-st button { border: 0; background: var(--panel, #fff); color: var(--ink); padding: 2px 9px; font-weight: 800; cursor: pointer; } .zs-st b { padding: 2px 9px; min-width: 46px; text-align: center; background: rgba(100, 116, 139, .12); border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+.zs-pill { border: 1px solid #94a3b8; border-radius: 14px; padding: 2px 10px; background: var(--panel, #fff); color: var(--ink); font-weight: 600; cursor: pointer; } .zs-pill.on { background: #0f172a; color: #fff; border-color: #0f172a; } .zs-add { margin-left: auto; background: var(--red); color: #fff; border: 0; border-radius: 6px; padding: 5px 12px; font-weight: 700; cursor: pointer; }
+.zs-info { gap: 14px; font-size: 14px; padding: 10px 16px; } .zs-info b { letter-spacing: .12em; }
+.zs-axis { position: relative; margin-left: 12px; } .zs-past { position: absolute; top: 0; bottom: 0; left: 0; background: rgba(148, 163, 184, .16); } .zs-tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(148, 163, 184, .35); } .zs-tick span { position: absolute; top: 2px; left: 3px; font: 10px ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+.zs-line { position: absolute; left: 0; right: 0; height: 3px; background: #475569; } .zs-bar { position: absolute; height: 12px; border-radius: 6px; } .zs-con { position: absolute; width: 2px; margin-left: -1px; }
+.zs-it { position: absolute; background: var(--panel, #fff); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 5px; padding: 2px 5px; overflow: hidden; line-height: 1.2; font-size: 11px; color: var(--ink); } .zs-t { display: flex; align-items: flex-start; gap: 4px; font-weight: 600; } .zs-t input { accent-color: var(--c); margin: 1px 0 0; width: 14px; height: 14px; flex: none; } .zs-tt { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.zs-m { font: 9.5px ui-monospace, monospace; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .zs-it .star { color: #f59e0b; } .auto { font: 9px ui-monospace, monospace; color: #64748b; margin-left: 5px; }
+.zs-it.done, .zs-bar.done, .zs-con.done { opacity: .42; filter: grayscale(.85); } .zs-it.over { box-shadow: 0 0 0 2px #ef4444; } .zs-bar.over { box-shadow: 0 0 0 2px #ef4444; }
+.zs-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ef4444; z-index: 4; } .zs-now:before { content: attr(data-t); position: absolute; top: 0; left: -30px; background: #ef4444; color: #fff; font: 700 9px ui-monospace, monospace; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+.zs-next { width: 250px; flex: none; border-left: 2px solid #0f172a; background: var(--panel, #fff); padding: 8px 10px; overflow: auto; } .zs-nh { font: 700 10px ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); margin-bottom: 4px; }
+.zs-nr { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; } .zs-nr input { width: 20px; height: 20px; accent-color: var(--c); flex: none; } .zs-nr b { display: block; font-size: 12px; } .zs-nr small { font: 10px ui-monospace, monospace; color: var(--muted); } .zs-nr.over small { color: #ef4444; font-weight: 700; }
+#zsFull { position: absolute; inset: 0; z-index: 1500; background: var(--bg, #eef2f7); } #zsFull .zs-next { width: 340px; } #zsFull .zs-it { font-size: 13px; } #zsFull .zs-m { font-size: 11px; } #zsFull .zs-nr b { font-size: 15px; } #zsFull .zs-nr small { font-size: 12px; } body.zsfull #map { visibility: hidden; }
+.zsdlg { width: min(420px, 94vw); } .zsdlg label.hint { display: block; margin: 6px 0; } .zsdlg input[type=text], .zsdlg input[type=datetime-local], .zsdlg textarea, .zsdlg select { width: 100%; } .zsdlg .row input[type=number] { width: 64px; } .seg3 { display: flex; margin: 8px 0; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; } .seg3 button { flex: 1; border: 0; border-right: 1px solid #cbd5e1; background: var(--panel, #fff); color: var(--ink); padding: 7px 4px; font-weight: 600; cursor: pointer; } .seg3 button:last-child { border-right: 0; } .seg3 button.on { background: #0f172a; color: #fff; }
+.mel-list { max-height: 360px; overflow: auto; } .mel { display: flex; gap: 8px; align-items: flex-start; border-top: 1px solid var(--line); padding: 6px 0; } .mel:first-child { border-top: 0; } .mel-s { border: 0; background: none; font-size: 20px; line-height: 1; color: #cbd5e1; cursor: pointer; padding: 0 2px; } .mel.on .mel-s { color: #f59e0b; } .mel-s:disabled { cursor: default; } .mel-b b { font-size: 12.5px; } .mel-b small { display: block; font: 10.5px ui-monospace, monospace; color: var(--muted); }
+.bp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 8px; } .bp-ctl { margin-top: 5px; } .bp-ctl > div { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3px; }
 </style>
 </head>
 <body>
@@ -2737,6 +2760,8 @@ function freshState() {
     measure: [],         // Messpunkte: { id, sid, lat, lng, time, ppm, note }
     kraefte: { alarmiert: [], note: '', ovr: {}, standIso: '', notiz: '', rows: [] },   // Kräfteübersicht (S1): alarmiert/auf Marsch, Notiz, von Hand überschriebene Zellen, Betroffenenzeilen
     auftraege: [],       // Auftragsstreifen: { id, title, prio, by, due, done, doneAt }
+    meilensteine: [],    // Zeitstrahl, eigene Einträge: { id, title, start, dur (Minuten), art, who, done, doneAt }
+    zeit: { past: 2, future: 6, stretch: true, hak: {} },   // Zeitstrahl: Stunden zurück und voraus, gedehnte Zukunft, abgehakte automatische Einträge
     bhp: [],             // Behandlungsplätze: { id, name, lat, lng, leiter, funk, w:{sk1,sk2,sk3}, t:{sk1,sk2,sk3}, kap:{sk1,sk2,sk3}, rtw, ktw, na, kliniken:[{id,name,frei,min}] }, nur Zahlen, keine Personendaten
     chem: [],            // { id, sid, name, lat, lng, large, fire, Q, H, plumeId }
     chemBand: true,
@@ -2748,7 +2773,7 @@ function freshState() {
 let state = freshState();
 const runtime = { sector: {}, mode: null, placing: null, drawPurpose: null, drawHandler: null, vis: new Set() };
 const qs = new URLSearchParams(location.search);
-runtime.beamerView = ['karte', 'wand', 'fue'].includes(qs.get('beamer')) ? qs.get('beamer') : null;   // Beamer-Fenster auf demselben Rechner
+runtime.beamerView = ['karte', 'wand', 'fue', 'zeit'].includes(qs.get('beamer')) ? qs.get('beamer') : null;   // Beamer-Fenster auf demselben Rechner
 runtime.viewOnly = /[#&]ansehen=/.test(location.hash);   // nur ansehen über den QR-Code des gemeinsamen Einsatzes
 runtime.viewer = qs.has('ansicht') || !!runtime.beamerView || runtime.viewOnly; runtime.beamer = qs.has('beamer');
 if (runtime.viewer) document.body.classList.add('viewer');
@@ -2791,6 +2816,7 @@ function migrate(s) {
   s.kraefte = Object.assign({ alarmiert: [], note: '', ovr: {}, standIso: '', notiz: '', rows: [] }, s.kraefte); if (!(s.unitStatus || []).some(x => x.id === 'abgeloest')) s.unitStatus.push({ id: 'abgeloest', label: 'abgelöst', short: 'Ab', color: '#6b7280' });
   fixProblems(s.problems); s.fue = Object.assign({ people: {}, fb: [], funk: [] }, s.fue);
   if (s.journal.some(j => j.nr == null)) { const L = s.journal.length; for (let i = L - 1; i >= 0; i--) if (s.journal[i].nr == null) s.journal[i].nr = L - i; s.diarySeq = Math.max(s.diarySeq || 0, ...s.journal.map(j => j.nr || 0)); }
+  s.zeit = Object.assign({ past: 2, future: 6, stretch: true, hak: {} }, s.zeit); if (!Array.isArray(s.meilensteine)) s.meilensteine = [];
   return s;
 }
 
@@ -2841,7 +2867,7 @@ function snapshot() {
     areas: state.areas.map(a => ({ id: a.id, name: a.name, color: a.color, opacity: a.opacity, visible: a.visible, query: a.query, kind: a.kind, rings: a.rings, areaId: a.areaId, circle: a.circle })),
     sections: state.sections, symbols: state.symbols, objects: objs,
     units: state.units, manual: Object.values(state.pois).filter(p => p.manual), deps: state.deps, casualties: state.casualties, problems: state.problems,
-    wind: state.wind, plumes: state.plumes, chem: state.chem, fue: state.fue, logi: state.logi, measure: state.measure, bhp: state.bhp, kraefte: state.kraefte, auftraege: state.auftraege
+    wind: state.wind, plumes: state.plumes, chem: state.chem, fue: state.fue, logi: state.logi, measure: state.measure, bhp: state.bhp, kraefte: state.kraefte, auftraege: state.auftraege, meilensteine: state.meilensteine, zhak: state.zeit.hak
   });
 }
 function histInit() { hist.past = []; hist.future = []; hist.cur = snapshot(); updateUndoButtons(); }
@@ -2909,7 +2935,7 @@ function restore(snap) {
   Object.values(state.pois).filter(q => q.manual).forEach(q => { if (markers[q.id]) { groups[q.layer].removeLayer(markers[q.id]); delete markers[q.id]; } delete state.pois[q.id]; });
   state.areas = d.areas.map(a => prepArea(Object.assign({}, a, { color: safeColor(a.color) })));
   state.sections = d.sections; state.symbols = d.symbols; state.objects = d.objects; state.deps = d.deps; state.casualties = d.casualties; state.problems = d.problems;
-  state.wind = d.wind || freshState().wind; state.plumes = d.plumes || []; state.units = d.units || []; state.chem = d.chem || []; state.measure = d.measure || []; state.bhp = d.bhp || []; state.kraefte = Object.assign(freshState().kraefte, d.kraefte || {}); state.auftraege = d.auftraege || []; state.fue = d.fue || freshState().fue; state.logi = d.logi || {};
+  state.wind = d.wind || freshState().wind; state.plumes = d.plumes || []; state.units = d.units || []; state.chem = d.chem || []; state.measure = d.measure || []; state.bhp = d.bhp || []; state.kraefte = Object.assign(freshState().kraefte, d.kraefte || {}); state.auftraege = d.auftraege || []; state.meilensteine = d.meilensteine || []; state.zeit.hak = d.zhak || {}; state.fue = d.fue || freshState().fue; state.logi = d.logi || {};
   d.manual.forEach(q => { state.pois[q.id] = q; });
   renderAreas(); renderAreaList(); renderSecList(); renderSections(); renderSymbols(); renderMarkers(); renderAll(); renderCas(); renderProblems(); renderKeulen(); renderChem(); renderBhp(); renderEinsatz(); renderUnits(); renderAbschnitte(); renderMessages(); fillMsgRefs(); renderRoles(); renderStands(); $('#mExtraOn').checked = !!state.msgExtra; $('#mExtra').hidden = !state.msgExtra;
   hist.cur = snapshot(); persist();
@@ -4340,9 +4366,123 @@ function lockViewer(root) {
 map.on('popupopen', e => { if (runtime.viewer) lockViewer(e.popup.getElement()); });
 
 /* ------------------------------------------------------------------ */
+/* Zeitstrahl: Meilensteine aus Lagebesprechungen, Aufträgen, Nachforderungen, markierten Meldungen und eigenen Einträgen */
+/* ------------------------------------------------------------------ */
+const ZS_ART = { lb: ['Lagebesprechung', '#2563eb'], au: ['Auftrag', '#7c3aed'], nf: ['Nachforderung', '#d97706'], mel: ['Meldung', '#b71c1c'], ei: ['Eigene', '#0d9488'] };
+const zsDef = () => ({ past: 2, future: 6, stretch: true, hak: {} });
+const zsHM = ms => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+function zeitWindow() { const z = state.zeit, now = nowMs(); return { now, t0: now - z.past * 3600000, t1: now + z.future * 3600000 }; }
+function zeitItems(w) {
+  const z = state.zeit, hak = z.hak || {}, out = [], now = w.now;
+  const add = o => { if (isFinite(o.start)) out.push(Object.assign({ end: o.start, auto: true }, o)); };
+  (state.meilensteine || []).forEach(m => { const s = Date.parse(m.start); add({ key: 'e' + m.id, art: m.art || 'ei', start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done, auto: false, own: m }); });
+  (state.stands || []).forEach(st => { const s = Date.parse(st.time), k = 'l' + s; add({ key: k, art: 'lb', start: s, title: 'Lagebesprechung', done: k in hak ? !!hak[k] : true }); });
+  const due = meetingDue(); if (due != null) { const iv = Math.max(5, state.meeting.intervalMin || 60) * 60000; for (let t = due, i = 0; t <= w.t1 && i < 80; t += iv, i++) { const k = 'l' + t; if (!out.some(o => o.key === k)) add({ key: k, art: 'lb', start: t, title: 'Lagebesprechung', done: !!hak[k] }); } }
+  (state.auftraege || []).forEach(a => { if (a.due) add({ key: 'a' + a.id, art: 'au', start: Date.parse(a.due), title: a.title || 'Auftrag', who: a.by, done: !!a.done, ref: a }); });
+  state.units.forEach(u => { const l = state.logi[u.id]; if (l && l.req && l.eta) { const k = 'n' + u.id + l.eta; add({ key: k, art: 'nf', start: Date.parse(l.eta), title: (u.name || 'Einheit') + ': ' + l.req, done: !!hak[k] }); } });
+  (state.messages || []).forEach(m => { if (m.star) { const k = 'm' + m.id; add({ key: k, art: 'mel', start: Date.parse(m.time), title: msgTitle(m), star: true, done: !!hak[k], ref: m }); } });
+  out.forEach(it => { it.over = !it.done && it.art !== 'mel' && it.end < now; });
+  return out.sort((a, b) => a.start - b.start);
+}
+function msgTitle(m) { const t = String(m.text || '').replace(/\s+/g, ' ').trim(); return t ? (t.length > 70 ? t.slice(0, 68) + '…' : t) : (m.kind || 'Meldung') + ' Nr. ' + (m.nr || ''); }
+function zeitToggle(it, v) {
+  const hak = state.zeit.hak || (state.zeit.hak = {});
+  if (it.own) { it.own.done = v; it.own.doneAt = v ? nowIso() : ''; }
+  else if (it.ref && it.art === 'au') { it.ref.done = v; it.ref.doneAt = v ? nowIso() : ''; }
+  else hak[it.key] = v;
+  if (v) addJournal('Meilenstein erledigt: ' + it.title, true); save(); renderZeit(); renderUnitOverview(); updateFristChip();
+}
+function zeitDialog(m) {
+  if (runtime.viewer) return; const isNew = !m; m = m || { id: '', title: '', start: new Date(Math.ceil(nowMs() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', who: '' };
+  const tIn = el('input', { type: 'text', value: m.title, placeholder: 'z. B. Ablösung EA Süd', 'aria-label': 'Titel' }), sIn = el('input', { type: 'datetime-local', value: toLocalInput(Date.parse(m.start)), 'aria-label': 'Beginn' });
+  const dh = el('input', { type: 'number', min: '0', max: '99', value: String(Math.floor((m.dur || 0) / 60)), 'aria-label': 'Stunden' }), dm = el('input', { type: 'number', min: '0', max: '59', value: String((m.dur || 0) % 60), 'aria-label': 'Minuten' }), wIn = el('input', { type: 'text', value: m.who || '', placeholder: 'z. B. EL, S3', 'aria-label': 'Zuständig' });
+  let mode = (m.dur || 0) > 0 ? 'dur' : 'pt', art = m.art || 'ei'; const durRow = el('div', { class: 'row' }, el('span', { text: 'Dauer' }), dh, el('span', { text: 'h' }), dm, el('span', { text: 'min' }));
+  const seg = (opts, get, set) => { const box = el('div', { class: 'seg3' }); const draw = () => box.replaceChildren(...opts.map(([k, t, c]) => el('button', { type: 'button', class: get() === k ? 'on' : '', style: c && get() === k ? 'background:' + c + ';border-color:' + c : null, text: t, onclick: () => { set(k); draw(); } }))); draw(); return box; };
+  const modeSeg = seg([['pt', 'Zeitpunkt'], ['dur', 'Mit Dauer']], () => mode, k => { mode = k; durRow.hidden = k !== 'dur'; }); durRow.hidden = mode !== 'dur';
+  const artSeg = seg(Object.entries(ZS_ART).filter(([k]) => k !== 'mel').map(([k, v]) => [k, v[0], v[1]]), () => art, k => { art = k; });
+  const done = () => dlg.remove();
+  const save1 = () => {
+    const ms = new Date(sIn.value).getTime(); if (!tIn.value.trim() || !isFinite(ms)) { say('Bitte Titel und Beginn eintragen.', 3000); return; }
+    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art, who: wIn.value.trim() };
+    if (isNew) { state.meilensteine.push(Object.assign({ id: uid(), done: false, doneAt: '' }, d)); addJournal('Meilenstein angelegt: ' + d.title + ' (' + zsHM(ms) + ')', true); } else Object.assign(m, d);
+    done(); save('Meilenstein: ' + d.title); renderZeit(); updateFristChip();
+  };
+  const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', { class: 'rolecard zsdlg' }, el('h3', { text: isNew ? 'Neuer Meilenstein' : 'Meilenstein ändern' }),
+    el('label', { class: 'hint' }, 'Titel', tIn), el('label', { class: 'hint' }, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Farbe und Gruppe' }), artSeg, el('label', { class: 'hint' }, 'Zuständig', wIn),
+    el('div', { class: 'row', style: 'margin-top:12px' }, isNew ? null : el('button', { class: 'btn danger', text: 'Löschen', onclick: () => { state.meilensteine = state.meilensteine.filter(x => x !== m); done(); addJournal('Meilenstein gelöscht: ' + m.title, true); save('Meilenstein gelöscht'); renderZeit(); updateFristChip(); } }), el('button', { class: 'btn', style: 'margin-left:auto', text: 'Abbrechen', onclick: done }), el('button', { class: 'btn primary', text: 'Speichern', onclick: save1 })),
+    el('div', { class: 'hint', text: 'Lagebesprechungen, Aufträge mit Frist, Nachforderungen und mit Stern markierte Meldungen erscheinen von selbst.' })));
+  dlg.addEventListener('mousedown', e => { if (e.target === dlg) done(); }); dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); done(); } else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); save1(); } });
+  document.body.append(dlg); tIn.focus();
+}
+function zeitDraw(host) {
+  const full = host.classList.contains('zs-full'), vw = runtime.viewer, z = state.zeit, w = zeitWindow(), items = zeitItems(w), total = host.clientWidth; if (!total) return;
+  const wide = full || total >= 760, NW = wide ? (full ? 340 : 250) : 0, AW = Math.max(300, total - NW - 24), LW = full ? 172 : 134, LH = full ? 62 : 46, pf = z.stretch && z.past > 0 ? 0.2 : (z.past > 0 ? z.past / (z.past + z.future) : 0);
+  const X = t => { const c = Math.min(w.t1, Math.max(w.t0, t)); if (!z.stretch || z.past <= 0) return (c - w.t0) / (w.t1 - w.t0) * AW; return c < w.now ? (c - w.t0) / (w.now - w.t0) * pf * AW : pf * AW + (c - w.now) / (w.t1 - w.now) * (1 - pf) * AW; };
+  const vis = items.filter(it => it.end >= w.t0 && it.start <= w.t1), up = [], down = []; const lay = [];
+  vis.forEach((it, i) => {
+    const x = X(it.start), x2 = it.end > it.start ? Math.max(x + 8, X(it.end)) : x, left = Math.min(Math.max(x - 4, 0), Math.max(0, AW - LW)), sides = i % 2 ? [['d', down], ['u', up]] : [['u', up], ['d', down]]; let pick = null;
+    for (const [n, s] of sides) { const L = s.findIndex(r => r <= left); if (L > -1) { pick = [n, s, L]; break; } }
+    if (!pick) { const [n, s] = sides[0]; pick = [n, s, s.length]; } pick[1][pick[2]] = left + LW + 6; lay.push({ it, x, x2, left, side: pick[0], lane: pick[2] });
+  });
+  const axisY = 14 + Math.max(1, up.length) * LH, H = axisY + 16 + Math.max(1, down.length) * LH + 6, span = z.past + z.future, stepH = span <= 8 ? 1 : span <= 16 ? 2 : span <= 30 ? 3 : span <= 48 ? 6 : 12, nowD = new Date(w.now).toDateString();
+  const axis = el('div', { class: 'zs-axis', style: 'height:' + H + 'px;width:' + AW + 'px' });
+  axis.append(el('div', { class: 'zs-past', style: 'width:' + X(w.now).toFixed(0) + 'px' }));
+  for (let t = Math.ceil(w.t0 / 3600000) * 3600000; t <= w.t1; t += 3600000) { const d = new Date(t); if (d.getHours() % stepH) continue; axis.append(el('div', { class: 'zs-tick', style: 'left:' + X(t).toFixed(0) + 'px' }, el('span', { text: String(d.getHours()).padStart(2, '0') + ':00' + (d.toDateString() === nowD ? '' : ' ' + d.toLocaleDateString('de-DE', { weekday: 'short' })) }))); }
+  axis.append(el('div', { class: 'zs-line', style: 'top:' + axisY + 'px' }));
+  lay.forEach(({ it, x, x2, left, side, lane }) => {
+    const c = ZS_ART[it.art][1], top = side === 'u' ? axisY - 10 - (lane + 1) * LH + 4 : axisY + 12 + lane * LH + 4, cls = (it.done ? ' done' : '') + (it.over ? ' over' : '');
+    if (x2 > x) axis.append(el('div', { class: 'zs-bar' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + (axisY - 6) + 'px;width:' + (x2 - x).toFixed(0) + 'px;background:' + c }));
+    const ly = side === 'u' ? top + LH - 8 : axisY; axis.append(el('div', { class: 'zs-con' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + (side === 'u' ? ly : axisY) + 'px;height:' + Math.abs((side === 'u' ? axisY - ly : top - axisY)) + 'px;background:' + c }));
+    const box = el('div', { class: 'zs-it' + cls, style: 'left:' + left.toFixed(0) + 'px;top:' + top + 'px;width:' + LW + 'px;height:' + (LH - 8) + 'px;--c:' + c, title: it.title + '\n' + ZS_ART[it.art][0] + (it.auto ? ' (automatisch)' : '') + '\n' + zsHM(it.start) + (it.end > it.start ? ' bis ' + zsHM(it.end) : '') + (it.who ? '\nZuständig: ' + it.who : '') },
+      el('div', { class: 'zs-t' }, el('input', { type: 'checkbox', checked: it.done ? 'checked' : null, disabled: vw ? 'disabled' : null, 'aria-label': 'Erledigt: ' + it.title, onchange: e => zeitToggle(it, e.target.checked) }), it.star ? el('span', { class: 'star', text: '★' }) : null, el('span', { class: 'zs-tt', text: it.title })),
+      el('div', { class: 'zs-m' }, zsHM(it.start) + (it.end > it.start ? '–' + zsHM(it.end) : '') + (it.who ? ' · ' + it.who : ''), it.auto ? el('span', { class: 'auto', text: 'auto' }) : null));
+    if (it.own && !vw) { box.addEventListener('dblclick', () => zeitDialog(it.own)); box.addEventListener('contextmenu', e => { e.preventDefault(); showMenu(e.clientX, e.clientY, [{ label: 'Ändern…', onclick: () => zeitDialog(it.own) }, { label: 'Löschen', onclick: () => { state.meilensteine = state.meilensteine.filter(x => x !== it.own); addJournal('Meilenstein gelöscht: ' + it.title, true); save('Meilenstein gelöscht'); renderZeit(); } }]); }); }
+    axis.append(box);
+  });
+  axis.append(el('div', { class: 'zs-now', style: 'left:' + X(w.now).toFixed(0) + 'px', 'data-t': 'JETZT ' + zsHM(w.now) }));
+  const sw = (k, mn, mx) => el('span', { class: 'zs-st' }, el('button', { type: 'button', 'aria-label': (k === 'past' ? 'Rückblick' : 'Ausblick') + ' kürzer', text: '−', onclick: () => { z[k] = Math.max(mn, z[k] - 1); persist(); renderZeit(); } }), el('b', { text: z[k] + ' h' }), el('button', { type: 'button', 'aria-label': (k === 'past' ? 'Rückblick' : 'Ausblick') + ' länger', text: '+', onclick: () => { z[k] = Math.min(mx, z[k] + 1); persist(); renderZeit(); } }));
+  const ctl = full ? el('div', { class: 'zs-ctl zs-info' }, el('b', { text: 'ZEITSTRAHL' }), el('span', { text: 'Rückblick ' + z.past + ' h · Ausblick ' + z.future + ' h' })) : el('div', { class: 'zs-ctl' }, el('span', { class: 'zs-g' }, 'Rückblick', sw('past', 0, 24)), el('span', { class: 'zs-g' }, 'Ausblick', sw('future', 1, 72)),
+    ...[1, 2, 6, 12, 24].map(h => el('button', { type: 'button', class: 'zs-pill' + (z.future === h ? ' on' : ''), text: h + ' h', title: 'Ausblick ' + h + ' Stunden', onclick: () => { z.future = h; persist(); renderZeit(); } })),
+    el('button', { type: 'button', class: 'zs-pill' + (!z.stretch ? ' on' : ''), text: 'linear', title: 'Gleichmäßige Zeitskala', onclick: () => { z.stretch = false; persist(); renderZeit(); } }), el('button', { type: 'button', class: 'zs-pill' + (z.stretch ? ' on' : ''), text: 'Zukunft gedehnt', title: 'Vergangenheit schmal, Zukunft breit', onclick: () => { z.stretch = true; persist(); renderZeit(); } }),
+    vw ? null : el('button', { type: 'button', class: 'zs-add', text: '+ Meilenstein', onclick: () => zeitDialog() }));
+  const now = w.now, open = items.filter(i => !i.done).sort((a, b) => (a.over === b.over ? a.start - b.start : a.over ? -1 : 1)).slice(0, full ? 8 : 5);
+  const nrow = it => el('label', { class: 'zs-nr' + (it.over ? ' over' : ''), style: '--c:' + ZS_ART[it.art][1] }, el('input', { type: 'checkbox', disabled: vw ? 'disabled' : null, 'aria-label': 'Erledigt: ' + it.title, onchange: e => zeitToggle(it, e.target.checked) }), el('span', {}, el('b', { text: it.title }), el('small', { text: zsHM(it.start) + ' · ' + (it.start <= now ? 'seit ' + Math.max(1, Math.round((now - it.start) / 60000)) + ' min' : 'in ' + Math.round((it.start - now) / 60000) + ' min') })));
+  const next = wide ? el('div', { class: 'zs-next' }, el('div', { class: 'zs-nh', text: 'ALS NÄCHSTES' }), ...(open.length ? open.map(nrow) : [el('div', { class: 'hint', text: 'Alles erledigt.' })])) : null;
+  const scroller = el('div', { class: 'zs-scroll' }, axis); const main = el('div', { class: 'zs-main' }, ctl, scroller);
+  const keep = host.querySelector('.zs-scroll'), sy = keep ? keep.scrollTop : 0; host.replaceChildren(main, next); scroller.scrollTop = sy;
+}
+function renderZeit() { document.querySelectorAll('.zs-host').forEach(h => { try { if (!h.closest('[hidden]') && h.offsetParent !== null) zeitDraw(h); else if (h.classList.contains('zs-full')) zeitDraw(h); } catch (e) { /* Anzeige darf nichts blockieren */ } }); }
+function zeitSetOpen(open) {
+  const b = $('#zsBand'); if (!b) return; b.classList.toggle('open', open); document.body.classList.toggle('zs-open', open); document.body.style.setProperty('--zsh', open ? '300px' : '30px'); $('#zsTab').textContent = (open ? '▾' : '▴') + ' ZEITSTRAHL'; $('#zsTab').setAttribute('aria-expanded', String(open));
+  try { localStorage.setItem('kritis-zs-open', open ? '1' : '0'); } catch (e) { /* egal */ } if (open) { setTimeout(() => { renderZeit(); map.invalidateSize(); }, 30); } else setTimeout(() => map.invalidateSize(), 30);
+}
+function initZeit() {
+  if (runtime.beamerView === 'zeit') { zeitEnsureFull(); setInterval(renderZeit, 15000); window.addEventListener('resize', () => renderZeit()); return; }
+  if (runtime.beamerView) return;
+  const band = el('div', { id: 'zsBand' }, el('button', { id: 'zsTab', type: 'button', 'aria-controls': 'zsBody', 'aria-expanded': 'false', text: '▴ ZEITSTRAHL', onclick: () => zeitSetOpen(!band.classList.contains('open')) }), el('div', { id: 'zsBody', class: 'zs-host' }));
+  $('#mapWrap').append(band); let open = false; try { open = localStorage.getItem('kritis-zs-open') === '1'; } catch (e) { /* egal */ } zeitSetOpen(open && !isPhone());
+  setInterval(() => { if (band.classList.contains('open') && !document.hidden) renderZeit(); }, 20000); let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderZeit, 150); });
+}
+function zeitEnsureFull() { if ($('#zsFull')) return; const f = el('div', { id: 'zsFull', class: 'zs-host zs-full' }); $('#mapWrap').append(f); document.body.classList.add('zsfull'); renderZeit(); }
+/* Neuer Block "Meldungen" in der Stabswand mit Stern für wichtige Meldungen */
+function meldungDialog() {
+  if (ro('kraefte')) return; const tx = el('textarea', { rows: '3', placeholder: 'Inhalt der Meldung', 'aria-label': 'Inhalt' }), fr = el('input', { type: 'text', placeholder: 'z. B. EA Nord, Leitstelle', 'aria-label': 'Von' }), way = el('select', { 'aria-label': 'Weg' }, ...MSG_WAY.map(x => el('option', { value: x, text: x || '– Weg –' }))), tm = el('input', { type: 'time', value: zsHM(nowMs()), 'aria-label': 'Uhrzeit' }), st = el('input', { type: 'checkbox', id: 'mdStar' });
+  const done = () => dlg.remove(), ok = () => { if (!tx.value.trim()) { say('Bitte den Inhalt eintragen.', 3000); return; } const m = addMessage({ text: tx.value.trim(), from: fr.value.trim(), way: way.value, time: tm.value ? toIsoToday(tm.value) : nowIso(), star: st.checked }); done(); renderUnitOverview(); renderZeit(); save(); return m; };
+  const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', { class: 'rolecard zsdlg' }, el('h3', { text: 'Neue Meldung' }), el('label', { class: 'hint' }, 'Inhalt', tx), el('label', { class: 'hint' }, 'Von', fr), el('div', { class: 'row' }, way, tm), el('label', { class: 'hint' }, st, ' Wichtig, mit Stern (erscheint auf dem Zeitstrahl)'),
+    el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { class: 'btn', style: 'margin-left:auto', text: 'Abbrechen', onclick: done }), el('button', { class: 'btn primary', text: 'Erfassen', onclick: ok }))));
+  dlg.addEventListener('mousedown', e => { if (e.target === dlg) done(); }); dlg.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); done(); } }); document.body.append(dlg); tx.focus();
+}
+function wandMeldungen() {
+  const vw = ro('kraefte'), box = el('div', { class: 'mel-list' }), list = state.messages.slice().sort((a, b) => Date.parse(b.time) - Date.parse(a.time)).slice(0, 14);
+  list.forEach(m => box.append(el('div', { class: 'mel' + (m.star ? ' on' : '') }, el('button', { type: 'button', class: 'mel-s', 'aria-pressed': String(!!m.star), 'aria-label': 'Wichtig, Stern', title: 'Stern: wichtige Meldung, erscheint auf dem Zeitstrahl', text: '★', disabled: vw ? 'disabled' : null, onclick: () => { m.star = !m.star; persist(); renderUnitOverview(); renderZeit(); } }),
+    el('div', { class: 'mel-b' }, el('b', { text: msgTitle(m) }), el('small', { text: zsHM(Date.parse(m.time)) + [m.way, m.from ? 'von ' + m.from : ''].filter(Boolean).map(x => ' · ' + x).join('') })))));
+  if (!list.length) box.append(el('div', { class: 'hint', text: 'Noch keine Meldung. Mit „+ Meldung“ erfassen, der Stern markiert wichtige.' }));
+  return el('div', { class: 'wcol' }, el('span', { class: 'lbl', text: 'Meldungen' }), el('div', { class: 'card wc' }, box, vw ? null : el('button', { class: 'btn small', text: '+ Meldung', onclick: meldungDialog })));
+}
+/* ------------------------------------------------------------------ */
 /* Beamer-Fenster: mehrere Fenster im selben Browser auf einem Rechner */
 /* ------------------------------------------------------------------ */
-const BEAMER_VIEWS = [['wand', 'Einsatzübersicht'], ['fue', 'Führungsstruktur'], ['karte', 'Lagekarte']];
+const BEAMER_VIEWS = [['wand', 'Einsatzübersicht'], ['fue', 'Führungsstruktur'], ['karte', 'Lagekarte'], ['zeit', 'Zeitstrahl']];
 const bcast = (() => { let ch = null; try { ch = new BroadcastChannel('lagekarte-beamer'); } catch (e) { /* nicht verfügbar */ } return { ok: !!ch, send: m => { try { if (ch) ch.postMessage(m); } catch (e) { /* zu groß o. Ä. */ } }, on: f => { if (ch) ch.onmessage = e => f(e.data); } }; })();
 let bcTimer = 0;
 const viewBox = () => { const b = map.getBounds(); return [[b.getSouth(), b.getWest()], [b.getNorth(), b.getEast()]]; };
@@ -4354,7 +4494,7 @@ function beamerApply(m) {
   if (bv === 'wand' && $('#unitOv').hidden) { $('#ovGroup').value = 'wand'; openUnitOverview(); }
   if (bv === 'fue' && $('#fueOv').hidden) openFue();
   if (bv === 'karte' && m.view) map.fitBounds(L.latLngBounds(m.view), { animate: false });
-  if (bv === 'fue') renderFue(); if (bv === 'wand') renderUnitOverview();
+  if (bv === 'fue') renderFue(); if (bv === 'wand') renderUnitOverview(); if (bv === 'zeit') { zeitEnsureFull(); renderZeit(); }
   runtime.beamerStand = Date.now(); if (runtime.beamerFit) setTimeout(runtime.beamerFit, 120); if (runtime.thumbSoon) runtime.thumbSoon();
 }
 function beamerShowFrozen() {
@@ -4363,8 +4503,8 @@ function beamerShowFrozen() {
   b.textContent = 'Stand festgehalten ' + fmtHM(runtime.beamerStand || Date.now());
 }
 function beamerZoomInit() {   // Größe nur für dieses Fenster: Strg und Minus, Plus, Null, Strg mit Mausrad, Knöpfe. "Auto" passt alles auf den Schirm, ohne Scrollen
-  const KEY = 'kritis-bmzoom', KEYA = 'kritis-bmauto', bv = runtime.beamerView; let z = 1, auto = bv !== 'karte';
-  try { z = parseFloat(sessionStorage.getItem(KEY)) || 1; const a = sessionStorage.getItem(KEYA); if (a !== null) auto = a === '1' && bv !== 'karte'; } catch (e) { /* ohne Speicher */ }
+  const KEY = 'kritis-bmzoom', KEYA = 'kritis-bmauto', bv = runtime.beamerView; let z = 1, auto = bv === 'wand' || bv === 'fue';
+  try { z = parseFloat(sessionStorage.getItem(KEY)) || 1; const a = sessionStorage.getItem(KEYA); if (a !== null) auto = a === '1' && (bv === 'wand' || bv === 'fue'); } catch (e) { /* ohne Speicher */ }
   const label = () => { const pv = $('.bmz-v'); if (pv) pv.textContent = Math.round(z * 100) + ' %'; const ab = $('#bmZoom [data-z="auto"]'); if (ab) ab.classList.toggle('on', auto); };
   const apply = () => { z = Math.min(3, Math.max(0.3, Math.round(z * 100) / 100)); document.documentElement.style.zoom = z === 1 ? '' : String(z); label(); try { sessionStorage.setItem(KEY, String(z)); sessionStorage.setItem(KEYA, auto ? '1' : '0'); } catch (e) { /* egal */ } setTimeout(() => { try { map.invalidateSize(); renderClusterLines(); } catch (e) { /* Karte noch nicht bereit */ } }, 60); };
   const fit = () => {       // größte Größe bis 100 %, bei der die ganze Ansicht ohne Scrollen sichtbar ist
@@ -4376,7 +4516,7 @@ function beamerZoomInit() {   // Größe nur für dieses Fenster: Strg und Minus
   const step = d => { auto = false; z = d === 0 ? 1 : z + d; apply(); wake(); };
   const setAuto = () => { auto = !auto; if (auto) fit(); else { z = 1; apply(); } wake(); };
   const bar = el('div', { id: 'bmZoom', role: 'group', 'aria-label': 'Größe dieses Fensters' }, el('button', { type: 'button', 'data-z': '-', title: 'Kleiner (Strg und Minus)', text: '−', onclick: () => step(-0.1) }), el('button', { type: 'button', class: 'bmz-v', title: 'Zurück auf 100 %', onclick: () => step(0) }), el('button', { type: 'button', 'data-z': '+', title: 'Größer (Strg und Plus)', text: '+', onclick: () => step(0.1) }),
-    bv === 'karte' ? null : el('button', { type: 'button', 'data-z': 'auto', class: 'bmz-a', title: 'Automatisch einpassen: alles ist ohne Scrollen sichtbar', text: 'Auto', onclick: setAuto }));
+    bv === 'karte' || bv === 'zeit' ? null : el('button', { type: 'button', 'data-z': 'auto', class: 'bmz-a', title: 'Automatisch einpassen: alles ist ohne Scrollen sichtbar', text: 'Auto', onclick: setAuto }));
   let hideT = 0; function wake() { bar.classList.add('on'); clearTimeout(hideT); hideT = setTimeout(() => bar.classList.remove('on'), 3500); }
   document.addEventListener('mousemove', wake); document.addEventListener('touchstart', wake, { passive: true }); document.body.append(bar);
   document.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey) return; const k = e.key; if (k === '-' || k === '_') step(-0.1); else if (k === '+' || k === '=' || k === '>') step(0.1); else if (k === '0') step(0); else return; e.preventDefault(); e.stopPropagation(); }, true);
@@ -4436,18 +4576,19 @@ function beamerToggleKarte() { const v = 'karte'; if (!beamerAlive(v)) { say('De
 /* Beamer-Pult: drei Kacheln mit Miniatur, Öffnen, Festhalten und Aktualisieren */
 function beamerOpen(v) { const u = location.href.split('#')[0].split('?')[0] + '?beamer=' + v, w = window.open(u, 'lage-beamer-' + v); if (!w) say('Der Browser hat das Fenster blockiert. Pop-ups für diese Seite erlauben.', 5000); else { try { w.focus(); } catch (e) { /* egal */ } } setTimeout(() => bcast.send({ t: 'ctl', target: '*', thumb: true }), 2500); }
 function buildBeamerPult() {
-  const tiles = BEAMER_VIEWS.map(([v, name], i) => el('div', { class: 'bp-tile off', 'data-v': v }, el('img', { alt: 'Vorschau ' + name, hidden: 'hidden' }), el('div', { class: 'bp-bars' }), el('s', { class: 'bp-nos', text: 'NO SIGNAL' }), el('span', { class: 'bp-tl' }), el('div', { class: 'bp-frz', text: 'FREEZE' }), el('div', { class: 'bp-umd' }, el('span', { text: name.toUpperCase() }), el('span', { text: 'CH ' + (i + 1) }))));
-  const ctl = BEAMER_VIEWS.map(([v, name]) => el('div', { 'data-v': v }, el('button', { type: 'button', 'data-a': 'open', title: name + ' in einem eigenen Fenster öffnen oder nach vorn holen', text: 'ÖFFNEN', onclick: () => beamerOpen(v) }),
-    el('button', { type: 'button', 'data-a': 'freeze', 'aria-pressed': 'false', title: 'Festhalten: Ausschnitt und Inhalte bleiben auf dem Beamer stehen, während Sie weiterarbeiten', text: 'FESTHALTEN', onclick: () => { const st = runtime.beamers[v]; if (beamerAlive(v)) beamerCtl(v, { freeze: !st.frozen }); } }),
-    el('button', { type: 'button', 'data-a': 'refresh', title: 'Jetzt aktualisieren: den aktuellen Stand einmal auf den Beamer bringen', text: 'AKTUAL.', onclick: () => { if (beamerAlive(v)) { beamerCtl(v, { refresh: true }); setTimeout(() => bcast.send({ t: 'ctl', target: v, thumb: true }), 1500); } } })));
-  return el('div', { id: 'bmPult', role: 'dialog', 'aria-label': 'Beamer', hidden: 'hidden' }, el('div', { class: 'bp-t' }, el('span', { text: 'BEAMER · MULTIVIEWER' }), el('span', { id: 'bpInfo' })), el('div', { class: 'bp-grid' }, ...tiles), el('div', { class: 'bp-ctl' }, ...ctl),
+  const cells = BEAMER_VIEWS.map(([v, name], i) => el('div', { class: 'bp-cell' },
+    el('div', { class: 'bp-tile off', 'data-v': v }, el('img', { alt: 'Vorschau ' + name, hidden: 'hidden' }), el('div', { class: 'bp-bars' }), el('s', { class: 'bp-nos', text: 'NO SIGNAL' }), el('span', { class: 'bp-tl' }), el('div', { class: 'bp-frz', text: 'FREEZE' }), el('div', { class: 'bp-umd' }, el('span', { text: name.toUpperCase() }), el('span', { text: 'CH ' + (i + 1) }))),
+    el('div', { class: 'bp-ctl' }, el('div', { 'data-v': v }, el('button', { type: 'button', 'data-a': 'open', title: name + ' in einem eigenen Fenster öffnen oder nach vorn holen', text: 'ÖFFNEN', onclick: () => beamerOpen(v) }),
+      el('button', { type: 'button', 'data-a': 'freeze', 'aria-pressed': 'false', title: 'Festhalten: Ausschnitt und Inhalte bleiben auf dem Beamer stehen, während Sie weiterarbeiten', text: 'FESTHALTEN', onclick: () => { const st = runtime.beamers[v]; if (beamerAlive(v)) beamerCtl(v, { freeze: !st.frozen }); } }),
+      el('button', { type: 'button', 'data-a': 'refresh', title: 'Jetzt aktualisieren: den aktuellen Stand einmal auf den Beamer bringen', text: 'AKTUAL.', onclick: () => { if (beamerAlive(v)) { beamerCtl(v, { refresh: true }); setTimeout(() => bcast.send({ t: 'ctl', target: v, thumb: true }), 1500); } } })))));
+  return el('div', { id: 'bmPult', role: 'dialog', 'aria-label': 'Beamer', hidden: 'hidden' }, el('div', { class: 'bp-t' }, el('span', { text: 'BEAMER · MULTIVIEWER' }), el('span', { id: 'bpInfo' })), el('div', { class: 'bp-grid' }, ...cells),
     el('div', { class: 'bp-h', text: 'Jedes Fenster auf seinen Beamer ziehen, dort F11 für Vollbild. Grün: folgt dem Hauptfenster. Orange: festgehalten. Alle Fenster müssen in diesem Browser laufen. Taste H schaltet den Karten-Beamer um.' }));
 }
 function updateBeamerPult() {
   const alive = BEAMER_VIEWS.filter(([v]) => beamerAlive(v)), frozen = alive.some(([v]) => runtime.beamers[v].frozen), btn = $('.mb-bm');
-  if (btn) { btn.classList.toggle('live', alive.length > 0 && !frozen); btn.classList.toggle('hold', frozen); btn.title = alive.length ? 'Beamer: ' + alive.length + ' von 3 Fenstern verbunden' + (frozen ? ', mindestens eins festgehalten' : '') : 'Beamer-Fenster öffnen, festhalten und aktualisieren'; }
+  if (btn) { btn.classList.toggle('live', alive.length > 0 && !frozen); btn.classList.toggle('hold', frozen); btn.title = alive.length ? 'Beamer: ' + alive.length + ' von ' + BEAMER_VIEWS.length + ' Fenstern verbunden' + (frozen ? ', mindestens eins festgehalten' : '') : 'Beamer-Fenster öffnen, festhalten und aktualisieren'; }
   const p = $('#bmPult'); if (!p || p.hidden) return;
-  $('#bpInfo').textContent = alive.length + ' / 3 VERBUNDEN · ' + fmtHM(nowMs());
+  $('#bpInfo').textContent = alive.length + ' / ' + BEAMER_VIEWS.length + ' VERBUNDEN · ' + fmtHM(nowMs());
   BEAMER_VIEWS.forEach(([v]) => {
     const st = runtime.beamers[v] || {}, on = beamerAlive(v), fr = on && st.frozen, tile = p.querySelector('.bp-tile[data-v="' + v + '"]'), c = p.querySelector('.bp-ctl [data-v="' + v + '"]');
     tile.className = 'bp-tile ' + (!on ? 'off' : fr ? 'hold' : 'live'); const img = tile.querySelector('img'); if (on && st.thumb) { if (img.getAttribute('src') !== st.thumb) img.src = st.thumb; img.hidden = false; } else img.hidden = true;
@@ -4475,8 +4616,8 @@ const SYNC_SERVER = 'https://umbrel.taile733cb.ts.net:8443';   // Standard: eige
 const SYNC = (() => {
   const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', K = { code: 'lagekarte_sync_code', url: 'lagekarte_sync_url', pre: 'lagekarte_pre_sync' };
   const ENC = new TextEncoder(), DEC = new TextDecoder();
-  const ARR = ['areas', 'sections', 'symbols', 'units', 'deps', 'casualties', 'problems', 'plumes', 'chem', 'bhp', 'measure', 'auftraege', 'journal', 'messages', 'stands', 'roles', 'unitStatus', 'fue.fb', 'fue.funk', 'kraefte.alarmiert', 'kraefte.rows', 'manual'];
-  const MAP2 = ['objects', 'logi', 'fue.people', 'kraefte.ovr'], OBJ1 = ['exercise', 'weather', 'meeting', 'wind'], BYTIME = ['journal', 'messages', 'stands'];
+  const ARR = ['areas', 'sections', 'symbols', 'units', 'deps', 'casualties', 'problems', 'plumes', 'chem', 'bhp', 'measure', 'auftraege', 'meilensteine', 'journal', 'messages', 'stands', 'roles', 'unitStatus', 'fue.fb', 'fue.funk', 'kraefte.alarmiert', 'kraefte.rows', 'manual'];
+  const MAP2 = ['objects', 'logi', 'fue.people', 'kraefte.ovr'], OBJ1 = ['exercise', 'weather', 'meeting', 'wind', 'zeit'], BYTIME = ['journal', 'messages', 'stands'];
   const AREA_F = ['id', 'name', 'color', 'opacity', 'visible', 'query', 'kind', 'rings', 'areaId', 'circle'];
   const S = { active: false, code: '', url: '', creds: null, reg: new Map(), base: null, seq: 0, online: 0, status: 'off', msg: '', client: Math.random().toString(16).slice(2, 8).padEnd(6, '0'), lastMs: 0, ctr: 0, ac: null, pushT: 0, pending: new Set(), renderT: 0, loopId: 0, since: 0, snapSeq: 0 };
   const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ohne Speicher */ } }, del(k) { try { localStorage.removeItem(k); } catch (e) { /* ohne Speicher */ } } };
@@ -4568,6 +4709,7 @@ const SYNC = (() => {
       if (has('symbols')) call(renderSymbols); if (has('objects', 'manual', 'deps')) call(renderMarkers); if (has('casualties')) call(() => { renderCas(); renderAll(); }); if (has('problems')) call(renderProblems);
       if (has('wind', 'plumes')) call(renderKeulen); if (has('chem')) call(renderChem); if (has('bhp')) call(renderBhp); if (has('exercise', 'meeting', 'weather')) call(renderEinsatz);
       if (has('journal')) call(renderJournal); if (has('stands')) call(() => { if (typeof renderStands === 'function') renderStands(); }); if (has('messages')) call(() => { if (typeof renderMessages === 'function') renderMessages(); });
+      if (has('meilensteine', 'zeit', 'messages', 'auftraege', 'logi', 'stands', 'meeting')) call(renderZeit);
       call(() => { hist.cur = snapshot(); saveNow(); scheduleBc(); });
     }; S.renderT = setTimeout(go, 50);
   }
@@ -6544,7 +6686,7 @@ function renderWand(cols, units) {
   const wall = el('div', { class: 'wall' },
     el('div', { class: 'wcol' }, wandAlarm(units), el('span', { class: 'lbl', text: 'Bereitstellungsräume' }), ...brs.map(x => wandBlock(x, units)), addBtn('br', '+ Bereitstellungsraum')),
     el('div', { class: 'wcol wide' }, el('span', { class: 'lbl', text: 'Einsatzabschnitte' }), ...eas.map(x => wandBlock(x, units)), wandBlock(null, units), addBtn('ea', '+ Einsatzabschnitt')));
-  cols.append(wandTable(secs), wall, el('div', { class: 'wall2' }, wandAuftraege(), wandErgaenzung(), wandNotizen()));
+  cols.append(wandTable(secs), wall, el('div', { class: 'wall2' }, wandAuftraege(), wandMeldungen(), wandErgaenzung(), wandNotizen()));
   const ta = cols.querySelector('.kt-note'); if (ta) ta.value = state.kraefte.note || ''; const tb = cols.querySelector('.kt-note2'); if (tb) tb.value = state.kraefte.notiz || '';
 }
 /* Gesamtübersicht der Einheiten (Lagevortrag) */
@@ -7102,7 +7244,7 @@ const MSG_DIR = { ein: 'Eingang', aus: 'Ausgang', intern: 'intern' };
 const MSG_STAT = { neu: 'neu', bearb: 'in Bearbeitung', erl: 'erledigt' };
 const MSG_WAY = ['', 'Funk', 'Telefon', 'Bote', 'E-Mail', 'mündlich'];
 function addMessage(d) {
-  const m = Object.assign({ id: uid(), nr: ++state.msgSeq, time: nowIso(), dir: 'ein', kind: 'Meldung', from: '', to: '', text: '', prio: 2, status: 'neu', way: '', sign: '', dist: '', quit: '', ref: '', hist: [] }, d);
+  const m = Object.assign({ star: false, id: uid(), nr: ++state.msgSeq, time: nowIso(), dir: 'ein', kind: 'Meldung', from: '', to: '', text: '', prio: 2, status: 'neu', way: '', sign: '', dist: '', quit: '', ref: '', hist: [] }, d);
   m.hist = [{ time: m.time, status: m.status, by: state.author || '' }]; state.messages.unshift(m);
   addJournal('Nachricht Nr. ' + m.nr + ' (' + MSG_DIR[m.dir] + ', ' + m.kind + '): ' + (m.from || '–') + ' an ' + (m.to || '–') + (m.ref ? ', Bezug ' + m.ref : ''), true);
   renderMessages(); persist(); return m;
@@ -7671,7 +7813,7 @@ initKeule(); initEinsatz(); initKraefte(); initAbschnitte(); initUnitOverview();
 setInterval(() => { if (!document.hidden && !runtime.viewer) renderUnitMarkers(); }, 30000);   // überfällige Ablösungen erscheinen von selbst
 initMeldungen(); initStaende(); $('#roleAdd').onclick = () => { state.roles.push({ id: 'R' + uid(), label: 'neue Rolle' }); renderRoles(); renderJournal(); fillMsgRefs(); persist(); };
 renderAreas(); renderAreaList(); renderMarkers(); renderSymbols(); renderSections(); renderJournal(); renderAll(); renderCas(); renderProblems(); renderKeulen(); renderChem(); renderBhp(); renderEinsatz(); renderUnits(); renderAbschnitte(); renderMessages(); fillMsgRefs(); renderRoles(); renderStands(); $('#mExtraOn').checked = !!state.msgExtra; $('#mExtra').hidden = !state.msgExtra;
-placeMapActs(); initPlaceSearch(); initialView(); if (isPhone()) { setPanel(false, false); setPlaceMin(true, true); }
+placeMapActs(); initZeit(); initPlaceSearch(); initialView(); if (isPhone()) { setPanel(false, false); setPlaceMin(true, true); }
 tickClock(); setInterval(tickClock, 1000);
 $('#panelToggle').innerHTML = panelGlyph(!$('#app').classList.contains('collapsed'));
 liveInit();
