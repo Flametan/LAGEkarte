@@ -403,6 +403,28 @@ async function seite(b, q, w, h) {
     assert.ok(await main.locator('.zsdlg').isVisible(), 'Dialog für eigenen Meilenstein'); await main.keyboard.press('Escape');
     assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
   });
+  await t('Zeitstrahl: Themen mit gleicher Farbe, ein- und ausblendbar', async () => {
+    const p = await seite(b, '?rolle=S2'); await p.evaluate(() => { const s = window.__lage.state, now = Date.now(), iso = m => new Date(now + m * 60000).toISOString();
+      s.meilensteine = [{ id: 'x1', title: 'RTW A', start: iso(30), dur: 0, art: 'nf', thema: 'med', who: '', done: false, doneAt: '' }, { id: 'x2', title: 'RTW B', start: iso(60), dur: 0, art: 'ei', thema: 'med', who: '', done: false, doneAt: '' }, { id: 'x3', title: 'Pumpe', start: iso(90), dur: 0, art: 'nf', thema: 'logi', who: '', done: false, doneAt: '' }]; });
+    await p.click('#zsTab'); await p.waitForTimeout(600);
+    const col = async n => p.locator('#zsBody .zs-it', { hasText: n }).evaluate(e => e.style.getPropertyValue('--c'));
+    assert.strictEqual(await col('RTW A'), await col('RTW B'), 'gleiches Thema, gleiche Farbe'); assert.notStrictEqual(await col('RTW A'), await col('Pumpe'), 'anderes Thema, andere Farbe');
+    assert.ok(await p.locator('#zsBody .zs-lg').count() === 7, 'Legende mit sieben Themen');
+    await p.click('#zsBody .zs-lg[title^="Medizin"]'); await p.waitForTimeout(300); assert.strictEqual(await p.locator('#zsBody .zs-it', { hasText: 'RTW' }).count(), 0, 'Thema ausgeblendet'); assert.ok(await p.locator('#zsBody .zs-it', { hasText: 'Pumpe' }).count() === 1);
+    await p.close();
+  });
+  await t('Eigener Zeitstrahl (kritis-zeitstrahl.html): anlegen mit Dauer und Thema, abhaken, Fenster einstellen, gemerkt', async () => {
+    const ctx = await b.newContext({ viewport: { width: 1400, height: 800 } }), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
+    await p.goto('file://' + path.resolve(__dirname, '..', 'src', 'public', 'kritis-zeitstrahl.html')); await p.waitForTimeout(400);
+    assert.deepStrictEqual(await p.evaluate(() => [window.__zs.st.past, window.__zs.st.future]), [2, 6], 'Standard 2 h zurück, 6 h voraus');
+    await p.click('.zs-st >> nth=1 >> button >> nth=1'); assert.strictEqual(await p.evaluate(() => window.__zs.st.future), 7, 'Ausblick +1 h'); await p.click('.zs-pill:text-is("12 h")'); assert.strictEqual(await p.evaluate(() => window.__zs.st.future), 12);
+    await p.click('.zs-add'); await p.fill('.dlg input[type=text]', 'Ablösung'); await p.locator('.dlg .seg3').first().locator('button').nth(1).click(); await p.locator('.dlg input[type=number]').first().fill('2'); await p.locator('.dlg .seg3').nth(1).locator('button').nth(1).click(); await p.click('.dlg .btn.primary');
+    const m = await p.evaluate(() => window.__zs.st.items[0]); assert.ok(m.title === 'Ablösung' && m.dur === 120 && m.thema === 'kraefte', 'Beginn, Dauer und Thema gespeichert: ' + JSON.stringify(m));
+    assert.ok(await p.locator('.zs-bar').count() === 1, 'Dauer als Balken');
+    await p.locator('.zs-it input').first().check(); assert.ok(await p.evaluate(() => window.__zs.st.items[0].done), 'abgehakt'); assert.ok(await p.locator('.zs-it.done').count() === 1, 'bleibt grau stehen');
+    await p.reload(); await p.waitForTimeout(400); assert.ok(await p.locator('.zs-it.done').count() === 1 && await p.evaluate(() => window.__zs.st.future) === 12, 'nach dem Neuladen noch da');
+    assert.deepStrictEqual(er, []); await ctx.close();
+  });
   await t('Lagebesprechung in der Kopfzeile: Stunden und min mit Leerzeichen, kein null', async () => {
     const p = await seite(b, '', 1700, 900); await p.evaluate(() => { window.__lage.state.meeting.nextIso = new Date(Date.now() + (104 * 60 + 44) * 1000).toISOString(); }); await p.waitForTimeout(1500);
     const tx = await p.$eval('#mtLine', e => e.textContent); assert.ok(/in 1 h 4[34] min$/.test(tx) && !tx.includes('null'), tx); await p.close();

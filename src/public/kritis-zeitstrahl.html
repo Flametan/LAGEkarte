@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeitstrahl</title>
+<style>
+:root { --bg: #eef2f7; --panel: #ffffff; --ink: #0f172a; --muted: #475569; --line: #d5dde8; --red: #b71c1c; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0b1220; --panel: #111a2b; --ink: #e6ebf2; --muted: #9aa8bb; --line: #2a3850; --red: #c62828; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px Inter, system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+button, select, input { font: inherit; color: var(--ink); }
+header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 14px; background: var(--red); color: #fff; }
+header h1 { margin: 0; font-size: 17px; letter-spacing: .1em; } header .clock { font: 700 16px ui-monospace, monospace; margin-left: auto; }
+header .hb { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .5); color: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 600; } header .hb:hover { background: rgba(255, 255, 255, .26); }
+.zs-host { display: flex; flex: 1; min-height: 0; }
+.zs-main { flex: 1; min-width: 0; display: flex; flex-direction: column; } .zs-scroll { flex: 1; overflow: auto; position: relative; }
+.zs-ctl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 12.5px; } .zs-g { display: flex; align-items: center; gap: 5px; }
+.zs-st { display: inline-flex; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; } .zs-st button { border: 0; background: var(--panel); padding: 2px 10px; font-weight: 800; cursor: pointer; } .zs-st b { padding: 2px 9px; min-width: 46px; text-align: center; background: rgba(100, 116, 139, .12); border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+.zs-pill { border: 1px solid #94a3b8; border-radius: 14px; padding: 2px 10px; background: var(--panel); font-weight: 600; cursor: pointer; } .zs-pill.on { background: #0f172a; color: #fff; border-color: #0f172a; } :root[data-theme="dark"] .zs-pill.on { background: #8ab4ff; color: #0b1220; border-color: #8ab4ff; }
+.zs-add { margin-left: auto; background: var(--red); color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+.zs-leg { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; } .zs-lg { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 12px; padding: 1px 8px 1px 6px; background: var(--panel); font-weight: 600; font-size: 11.5px; cursor: pointer; } .zs-lg i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); } .zs-lg.off { opacity: .45; text-decoration: line-through; }
+.zs-axis { position: relative; margin-left: 12px; } .zs-past { position: absolute; top: 0; bottom: 0; left: 0; background: rgba(148, 163, 184, .16); } .zs-tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(148, 163, 184, .35); } .zs-tick span { position: absolute; top: 2px; left: 3px; font: 10px ui-monospace, monospace; color: var(--muted); white-space: nowrap; }
+.zs-line { position: absolute; left: 0; right: 0; height: 3px; background: #475569; } .zs-bar { position: absolute; height: 12px; border-radius: 6px; } .zs-con { position: absolute; width: 2px; margin-left: -1px; }
+.zs-it { position: absolute; background: var(--panel); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 5px; padding: 2px 5px; overflow: hidden; line-height: 1.2; font-size: 11.5px; } .zs-t { display: flex; align-items: flex-start; gap: 4px; font-weight: 600; } .zs-t input { accent-color: var(--c); margin: 1px 0 0; width: 14px; height: 14px; flex: none; } .zs-tt { overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.zs-m { font: 9.5px ui-monospace, monospace; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zs-it.done, .zs-bar.done, .zs-con.done { opacity: .42; filter: grayscale(.85); } .zs-it.over, .zs-bar.over { box-shadow: 0 0 0 2px #ef4444; }
+.zs-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ef4444; z-index: 4; } .zs-now:before { content: attr(data-t); position: absolute; top: 14px; left: -30px; background: #ef4444; color: #fff; font: 700 9px ui-monospace, monospace; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
+.zs-next { width: 280px; flex: none; border-left: 2px solid #0f172a; background: var(--panel); padding: 8px 12px; overflow: auto; } .zs-nh { font: 700 10px ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); margin-bottom: 4px; }
+.zs-nr { display: flex; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; } .zs-nr input { width: 22px; height: 22px; accent-color: var(--c); flex: none; } .zs-nr b { display: block; font-size: 13px; } .zs-nr small { font: 10.5px ui-monospace, monospace; color: var(--muted); } .zs-nr.over small { color: #ef4444; font-weight: 700; }
+.hint { color: var(--muted); font-size: 12px; }
+body.big .zs-it { font-size: 14px; } body.big .zs-m { font-size: 12px; } body.big .zs-nr b { font-size: 16px; } body.big .zs-next { width: 360px; }
+.dlg { position: fixed; inset: 0; background: rgba(15, 42, 71, .4); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.dlg > div { background: var(--panel); color: var(--ink); border-radius: 8px; padding: 16px; width: min(440px, 94vw); max-height: 92vh; overflow: auto; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); } .dlg h3 { margin: 0 0 8px; }
+.dlg label { display: block; margin: 8px 0; font-size: 12.5px; color: var(--muted); } .dlg input[type=text], .dlg input[type=datetime-local], .dlg select { width: 100%; padding: 6px; border: 1px solid #94a3b8; border-radius: 5px; background: var(--panel); margin-top: 3px; } .dlg .row { display: flex; gap: 8px; align-items: center; } .dlg .row input[type=number] { width: 64px; padding: 6px; border: 1px solid #94a3b8; border-radius: 5px; background: var(--panel); }
+.btn { border: 1px solid #94a3b8; background: var(--panel); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600; } .btn.primary { background: var(--red); border-color: var(--red); color: #fff; } .btn.danger { color: #b91c1c; border-color: #b91c1c; }
+.seg3 { display: flex; flex-wrap: wrap; margin: 8px 0; border: 1px solid #94a3b8; border-radius: 6px; overflow: hidden; } .seg3 button { flex: 1 0 auto; border: 0; border-right: 1px solid #cbd5e1; background: var(--panel); padding: 7px 8px; font-weight: 600; cursor: pointer; } .seg3 button:last-child { border-right: 0; } .seg3 button.on { background: #0f172a; color: #fff; }
+.menu { position: fixed; z-index: 3500; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); } .menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 16px; cursor: pointer; } .menu button:hover { background: rgba(100, 116, 139, .15); }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 16px; border-radius: 6px; z-index: 4000; }
+@media (max-width: 760px) { .zs-next { display: none; } }
+@media print { header, .zs-ctl { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ZEITSTRAHL</h1>
+  <button class="hb" id="bImp" type="button">Laden</button>
+  <button class="hb" id="bExp" type="button">Sichern</button>
+  <button class="hb" id="bBig" type="button" title="Größere Schrift für den Beamer">Groß</button>
+  <button class="hb" id="bFull" type="button">Vollbild</button>
+  <button class="hb" id="bTheme" type="button">Dunkel</button>
+  <span class="clock" id="clock" aria-live="off"></span>
+  <input type="file" id="fImp" accept="application/json,.json" hidden>
+</header>
+<div class="zs-host" id="host"></div>
+<script>
+(() => {
+'use strict';
+/* Eigenständiger Zeitstrahl: nur eigene Meilensteine, Daten im Browser (localStorage), Sichern und Laden als Datei. */
+const KEY = 'kritis-zeitstrahl-v1';
+const ZS_THEMA = { lage: ['Lage und Führung', '#2563eb'], kraefte: ['Einsatzkräfte', '#16a34a'], logi: ['Logistik', '#d97706'], med: ['Medizin', '#dc2626'], gefahr: ['Gefahrstoff und Schaden', '#7c3aed'], komm: ['Kommunikation', '#0891b2'], sonst: ['Sonstiges', '#64748b'] };
+const ZS_ART = { lb: 'Besprechung', au: 'Auftrag', nf: 'Nachforderung', ei: 'Eigene' };
+const fresh = () => ({ v: 1, past: 2, future: 6, stretch: true, hide: {}, items: [] });
+let st = fresh();
+try { const r = localStorage.getItem(KEY); if (r) st = Object.assign(fresh(), JSON.parse(r)); } catch (e) { /* ohne Speicher weiter */ }
+if (!st.hide) st.hide = {}; if (!Array.isArray(st.items)) st.items = [];
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* voll oder gesperrt */ } };
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const hm = ms => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+const pad = n => String(n).padStart(2, '0');
+const toLocalInput = ms => { const d = new Date(ms); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const $ = s => document.querySelector(s);
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'checked' || k === 'disabled' || k === 'selected') e[k] = true; else e.setAttribute(k, v); }
+  kids.flat().forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+function say(t, ms) { const x = el('div', { class: 'toast', text: t, role: 'status' }); document.body.append(x); setTimeout(() => x.remove(), ms || 2500); }
+function showMenu(x, y, items) {
+  document.querySelectorAll('.menu').forEach(m => m.remove());
+  const m = el('div', { class: 'menu', style: 'left:' + x + 'px;top:' + y + 'px' }, ...items.map(i => el('button', { type: 'button', text: i.label, onclick: () => { m.remove(); i.onclick(); } })));
+  document.body.append(m); setTimeout(() => document.addEventListener('click', () => m.remove(), { once: true }), 0);
+}
+
+function items(w) {
+  const out = st.items.map(m => { const s = Date.parse(m.start); return { own: m, art: m.art || 'ei', thema: ZS_THEMA[m.thema] ? m.thema : 'sonst', start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done }; }).filter(o => isFinite(o.start));
+  out.forEach(it => { it.over = !it.done && it.end < w.now; });
+  return out.filter(it => !st.hide[it.thema]).sort((a, b) => a.start - b.start);
+}
+function toggle(it, v) { it.own.done = v; it.own.doneAt = v ? new Date().toISOString() : ''; persist(); draw(); }
+
+function dialog(m) {
+  const isNew = !m; m = m || { title: '', start: new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', thema: 'sonst', who: '' };
+  const tIn = el('input', { type: 'text', value: m.title, placeholder: 'z. B. Ablösung EA Süd', 'aria-label': 'Titel' }), sIn = el('input', { type: 'datetime-local', value: toLocalInput(Date.parse(m.start)), 'aria-label': 'Beginn' });
+  const dh = el('input', { type: 'number', min: '0', max: '99', value: String(Math.floor((m.dur || 0) / 60)), 'aria-label': 'Stunden' }), dm = el('input', { type: 'number', min: '0', max: '59', value: String((m.dur || 0) % 60), 'aria-label': 'Minuten' }), wIn = el('input', { type: 'text', value: m.who || '', placeholder: 'z. B. EL, S3', 'aria-label': 'Zuständig' });
+  let mode = (m.dur || 0) > 0 ? 'dur' : 'pt', thema = ZS_THEMA[m.thema] ? m.thema : 'sonst';
+  const durRow = el('div', { class: 'row' }, el('span', { text: 'Dauer' }), dh, el('span', { text: 'h' }), dm, el('span', { text: 'min' }));
+  const seg = (opts, get, set) => { const box = el('div', { class: 'seg3' }); const d = () => box.replaceChildren(...opts.map(([k, t, c]) => el('button', { type: 'button', class: get() === k ? 'on' : '', style: c && get() === k ? 'background:' + c + ';border-color:' + c : null, text: t, onclick: () => { set(k); d(); } }))); d(); return box; };
+  const modeSeg = seg([['pt', 'Zeitpunkt'], ['dur', 'Mit Dauer']], () => mode, k => { mode = k; durRow.hidden = k !== 'dur'; }); durRow.hidden = mode !== 'dur';
+  const themaSeg = seg(Object.entries(ZS_THEMA).map(([k, v]) => [k, v[0], v[1]]), () => thema, k => { thema = k; });
+  const artSel = el('select', { 'aria-label': 'Art' }, ...Object.entries(ZS_ART).map(([k, v]) => el('option', { value: k, text: v, selected: (m.art || 'ei') === k })));
+  const close = () => dlg.remove();
+  const ok = () => {
+    const ms = new Date(sIn.value).getTime(); if (!tIn.value.trim() || !isFinite(ms)) { say('Bitte Titel und Beginn eintragen.', 3000); return; }
+    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art: artSel.value, thema, who: wIn.value.trim() };
+    if (isNew) st.items.push(Object.assign({ id: uid(), done: false, doneAt: '' }, d)); else Object.assign(m, d);
+    close(); persist(); draw();
+  };
+  const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', {}, el('h3', { text: isNew ? 'Neuer Meilenstein' : 'Meilenstein ändern' }),
+    el('label', {}, 'Titel', tIn), el('label', {}, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Thema (bestimmt die Farbe)' }), themaSeg, el('label', {}, 'Art', artSel), el('label', {}, 'Zuständig', wIn),
+    el('div', { class: 'row', style: 'margin-top:12px' }, isNew ? null : el('button', { class: 'btn danger', type: 'button', text: 'Löschen', onclick: () => { st.items = st.items.filter(x => x !== m); close(); persist(); draw(); } }), el('button', { class: 'btn', type: 'button', style: 'margin-left:auto', text: 'Abbrechen', onclick: close }), el('button', { class: 'btn primary', type: 'button', text: 'Speichern', onclick: ok }))));
+  dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); }); dlg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); ok(); } });
+  document.body.append(dlg); tIn.focus();
+}
+
+function draw() {
+  const host = $('#host'), now = Date.now(), w = { now, t0: now - st.past * 3600000, t1: now + st.future * 3600000 }, its = items(w), total = host.clientWidth; if (!total) return;
+  const wide = total >= 760, NW = wide ? (document.body.classList.contains('big') ? 360 : 280) : 0, AW = Math.max(300, total - NW - 24), big = document.body.classList.contains('big'), LW = big ? 180 : 150, LH = big ? 66 : 52, pf = st.stretch && st.past > 0 ? 0.2 : (st.past > 0 ? st.past / (st.past + st.future) : 0);
+  const X = t => { const c = Math.min(w.t1, Math.max(w.t0, t)); if (!st.stretch || st.past <= 0) return (c - w.t0) / (w.t1 - w.t0) * AW; return c < w.now ? (c - w.t0) / (w.now - w.t0) * pf * AW : pf * AW + (c - w.now) / (w.t1 - w.now) * (1 - pf) * AW; };
+  const vis = its.filter(it => it.end >= w.t0 && it.start <= w.t1), up = [], down = [], lay = [];
+  vis.forEach((it, i) => {
+    const x = X(it.start), x2 = it.end > it.start ? Math.max(x + 8, X(it.end)) : x, left = Math.min(Math.max(x - 4, 0), Math.max(0, AW - LW)), sides = i % 2 ? [['d', down], ['u', up]] : [['u', up], ['d', down]]; let pick = null;
+    for (const [n, s] of sides) { const L = s.findIndex(r => r <= left); if (L > -1) { pick = [n, s, L]; break; } }
+    if (!pick) { const [n, s] = sides[0]; pick = [n, s, s.length]; } pick[1][pick[2]] = left + LW + 6; lay.push({ it, x, x2, left, side: pick[0], lane: pick[2] });
+  });
+  const axisY = 30 + Math.max(1, up.length) * LH, H = axisY + 16 + Math.max(1, down.length) * LH + 6, span = st.past + st.future, stepH = span <= 8 ? 1 : span <= 16 ? 2 : span <= 30 ? 3 : span <= 48 ? 6 : 12, nowD = new Date(now).toDateString();
+  const axis = el('div', { class: 'zs-axis', style: 'height:' + H + 'px;width:' + AW + 'px' });
+  axis.append(el('div', { class: 'zs-past', style: 'width:' + X(now).toFixed(0) + 'px' }));
+  for (let t = Math.ceil(w.t0 / 3600000) * 3600000; t <= w.t1; t += 3600000) { const d = new Date(t); if (d.getHours() % stepH) continue; axis.append(el('div', { class: 'zs-tick', style: 'left:' + X(t).toFixed(0) + 'px' }, el('span', { text: pad(d.getHours()) + ':00' + (d.toDateString() === nowD ? '' : ' ' + d.toLocaleDateString('de-DE', { weekday: 'short' })) }))); }
+  axis.append(el('div', { class: 'zs-line', style: 'top:' + axisY + 'px' }));
+  lay.forEach(({ it, x, x2, left, side, lane }) => {
+    const c = ZS_THEMA[it.thema][1], top = side === 'u' ? axisY - 10 - (lane + 1) * LH + 4 : axisY + 12 + lane * LH + 4, cls = (it.done ? ' done' : '') + (it.over ? ' over' : '');
+    if (x2 > x) axis.append(el('div', { class: 'zs-bar' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + (axisY - 6) + 'px;width:' + (x2 - x).toFixed(0) + 'px;background:' + c }));
+    const ly = side === 'u' ? top + LH - 8 : axisY; axis.append(el('div', { class: 'zs-con' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + ly + 'px;height:' + Math.abs(side === 'u' ? axisY - ly : top - axisY) + 'px;background:' + c }));
+    const box = el('div', { class: 'zs-it' + cls, style: 'left:' + left.toFixed(0) + 'px;top:' + top + 'px;width:' + LW + 'px;height:' + (LH - 8) + 'px;--c:' + c, title: it.title + '\n' + ZS_THEMA[it.thema][0] + ' · ' + ZS_ART[it.art] + '\n' + hm(it.start) + (it.end > it.start ? ' bis ' + hm(it.end) : '') + (it.who ? '\nZuständig: ' + it.who : '') + '\nDoppelklick: ändern' },
+      el('div', { class: 'zs-t' }, el('input', { type: 'checkbox', checked: it.done, 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', { class: 'zs-tt', text: it.title })),
+      el('div', { class: 'zs-m', text: hm(it.start) + (it.end > it.start ? '–' + hm(it.end) : '') + (it.who ? ' · ' + it.who : '') }));
+    box.addEventListener('dblclick', () => dialog(it.own));
+    box.addEventListener('contextmenu', e => { e.preventDefault(); showMenu(e.clientX, e.clientY, [{ label: 'Ändern…', onclick: () => dialog(it.own) }, { label: 'Löschen', onclick: () => { st.items = st.items.filter(x => x !== it.own); persist(); draw(); } }]); });
+    axis.append(box);
+  });
+  axis.append(el('div', { class: 'zs-now', style: 'left:' + X(now).toFixed(0) + 'px', 'data-t': 'JETZT ' + hm(now) }));
+  const sw = (k, mn, mx, lbl) => el('span', { class: 'zs-st' }, el('button', { type: 'button', 'aria-label': lbl + ' kürzer', text: '−', onclick: () => { st[k] = Math.max(mn, st[k] - 1); persist(); draw(); } }), el('b', { text: st[k] + ' h' }), el('button', { type: 'button', 'aria-label': lbl + ' länger', text: '+', onclick: () => { st[k] = Math.min(mx, st[k] + 1); persist(); draw(); } }));
+  const leg = el('span', { class: 'zs-leg' }, ...Object.entries(ZS_THEMA).map(([k, v]) => el('button', { type: 'button', class: 'zs-lg' + (st.hide[k] ? ' off' : ''), style: '--c:' + v[1], title: v[0] + ': ein- oder ausblenden', 'aria-pressed': String(!st.hide[k]), onclick: () => { if (st.hide[k]) delete st.hide[k]; else st.hide[k] = true; persist(); draw(); } }, el('i'), v[0])));
+  const ctl = el('div', { class: 'zs-ctl' }, el('span', { class: 'zs-g' }, 'Rückblick', sw('past', 0, 24, 'Rückblick')), el('span', { class: 'zs-g' }, 'Ausblick', sw('future', 1, 72, 'Ausblick')),
+    ...[1, 2, 6, 12, 24].map(h => el('button', { type: 'button', class: 'zs-pill' + (st.future === h ? ' on' : ''), text: h + ' h', title: 'Ausblick ' + h + ' Stunden', onclick: () => { st.future = h; persist(); draw(); } })),
+    el('button', { type: 'button', class: 'zs-pill' + (!st.stretch ? ' on' : ''), text: 'linear', onclick: () => { st.stretch = false; persist(); draw(); } }), el('button', { type: 'button', class: 'zs-pill' + (st.stretch ? ' on' : ''), text: 'Zukunft gedehnt', onclick: () => { st.stretch = true; persist(); draw(); } }),
+    leg, el('button', { type: 'button', class: 'zs-add', text: '+ Meilenstein', onclick: () => dialog() }));
+  const open = its.filter(i => !i.done).sort((a, b) => (a.over === b.over ? a.start - b.start : a.over ? -1 : 1)).slice(0, big ? 8 : 6);
+  const nrow = it => el('label', { class: 'zs-nr' + (it.over ? ' over' : ''), style: '--c:' + ZS_THEMA[it.thema][1] }, el('input', { type: 'checkbox', 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', {}, el('b', { text: it.title }), el('small', { text: hm(it.start) + ' · ' + (it.start <= now ? 'seit ' + Math.max(1, Math.round((now - it.start) / 60000)) + ' min' : 'in ' + Math.round((it.start - now) / 60000) + ' min') })));
+  const next = wide ? el('div', { class: 'zs-next' }, el('div', { class: 'zs-nh', text: 'ALS NÄCHSTES' }), ...(open.length ? open.map(nrow) : [el('div', { class: 'hint', text: st.items.length ? 'Alles erledigt.' : 'Noch kein Meilenstein. Mit „+ Meilenstein“ anlegen.' })])) : null;
+  const scroller = el('div', { class: 'zs-scroll' }, axis), keep = host.querySelector('.zs-scroll'), sy = keep ? keep.scrollTop : 0;
+  host.replaceChildren(el('div', { class: 'zs-main' }, ctl, scroller), next); scroller.scrollTop = sy;
+}
+
+/* Kopfzeile */
+const clock = () => { $('#clock').textContent = new Date().toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+$('#bExp').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(st, null, 1)], { type: 'application/json' })), download: 'zeitstrahl-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json' }); document.body.append(a); a.click(); a.remove(); say('Zeitstrahl gesichert.'); };
+$('#bImp').onclick = () => $('#fImp').click();
+$('#fImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d || !Array.isArray(d.items)) throw new Error('kein Zeitstrahl'); st = Object.assign(fresh(), d); if (!st.hide) st.hide = {}; persist(); draw(); say('Geladen: ' + st.items.length + ' Meilensteine.'); }).catch(() => say('Die Datei ist kein Zeitstrahl.', 3500)); e.target.value = ''; };
+$('#bBig').onclick = () => { document.body.classList.toggle('big'); try { localStorage.setItem(KEY + '-big', document.body.classList.contains('big') ? '1' : '0'); } catch (x) { /* egal */ } draw(); };
+$('#bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => say('Vollbild nicht möglich, bitte F11 drücken.', 3000)); };
+const setTheme = d => { document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); $('#bTheme').textContent = d ? 'Hell' : 'Dunkel'; try { localStorage.setItem(KEY + '-dark', d ? '1' : '0'); } catch (x) { /* egal */ } };
+$('#bTheme').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+let dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, big = false; try { const a = localStorage.getItem(KEY + '-dark'); if (a != null) dark = a === '1'; big = localStorage.getItem(KEY + '-big') === '1'; } catch (e) { /* egal */ }
+setTheme(dark); document.body.classList.toggle('big', big);
+window.addEventListener('resize', () => { clearTimeout(window.__rt); window.__rt = setTimeout(draw, 120); });
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { st = Object.assign(fresh(), JSON.parse(e.newValue)); draw(); } catch (x) { /* egal */ } } });
+setInterval(clock, 1000); setInterval(() => { if (!document.hidden && !document.querySelector('.dlg')) draw(); }, 20000); clock(); draw();
+window.__zs = { get st() { return st; }, draw };   // für Tests
+})();
+</script>
+</body>
+</html>
