@@ -19,6 +19,7 @@ jobs:
         run: |
           mkdir site
           cp src/public/kritis-lage-einzeldatei.html site/index.html
+          cp src/public/kritis-zeitstrahl.html site/zeitstrahl.html
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
