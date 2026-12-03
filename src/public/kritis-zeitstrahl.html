@@ -25,7 +25,10 @@ header .hb { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 2
 .zs-line { position: absolute; left: 0; right: 0; height: 3px; background: #475569; } .zs-bar { position: absolute; height: 12px; border-radius: 6px; } .zs-con { position: absolute; width: 2px; margin-left: -1px; }
 .zs-it { position: absolute; background: var(--panel); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 5px; padding: 2px 5px; overflow: hidden; line-height: 1.2; font-size: 11.5px; } .zs-t { display: flex; align-items: flex-start; gap: 4px; font-weight: 600; } .zs-t input { accent-color: var(--c); margin: 1px 0 0; width: 14px; height: 14px; flex: none; } .zs-tt { overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .zs-m { font: 9.5px ui-monospace, monospace; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.zs-it.ad { border-style: dashed; border-left-style: solid; background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(148, 163, 184, .13) 7px 9px), var(--panel); } .zs-sep { color: var(--muted); align-self: center; } .zd h3 { border-left: 6px solid var(--c); padding-left: 8px; } .zd-r { display: flex; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 13px; } .zd-k { flex: none; width: 118px; color: var(--muted); } .zd-v { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.zs-it.ad { border-style: dashed; border-left-style: solid; background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(148, 163, 184, .13) 7px 9px), var(--panel); } .zs-bw { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; } .zs-bwl { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin-right: 2px; }
+.zs-bc { border: 1px solid #94a3b8; border-radius: 12px; padding: 1px 9px; background: var(--panel); color: var(--ink); font-size: 11.5px; font-weight: 600; cursor: pointer; } .zs-bc:hover { background: rgba(100, 116, 139, .14); } .zs-bc.on { background: #0f172a; color: #fff; border-color: #0f172a; } :root[data-theme="dark"] .zs-bc.on { background: #8ab4ff; color: #0b1220; border-color: #8ab4ff; } .zs-bc.all { border-style: dashed; }
+.zs-sep { color: var(--muted); align-self: center; } .zd h3 { border-left: 6px solid var(--c); padding-left: 8px; } .zd-r { display: flex; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 13px; } .zd-k { flex: none; width: 118px; color: var(--muted); } .zd-v { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+header .zs-sw { color: rgba(255, 255, 255, .75); font-size: 13px; background: rgba(0, 0, 0, .18); border: 1px solid rgba(255, 255, 255, .45); border-radius: 18px; padding: 4px 12px; } header .zs-sw .on { color: #fff; } header .zs-sw .tr { background: rgba(255, 255, 255, .35); } header .zs-sw[aria-checked=true] .tr { background: #facc15; }
 .zs-sw { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: 700 11.5px Inter, system-ui, sans-serif; color: var(--muted); cursor: pointer; } .zs-sw:disabled { cursor: default; } .zs-sw .tr { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #0f172a; flex: none; transition: background .15s; } .zs-sw .tr:after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; } .zs-sw[aria-checked=true] .tr { background: #a16207; } .zs-sw[aria-checked=true] .tr:after { transform: translateX(16px); } .zs-sw .on { color: var(--ink); } @media (prefers-reduced-motion: reduce) { .zs-sw .tr, .zs-sw .tr:after { transition: none; } }
 .zs-it.done, .zs-bar.done, .zs-con.done { opacity: .42; filter: grayscale(.85); } .zs-it.over, .zs-bar.over { box-shadow: 0 0 0 2px #ef4444; }
 .zs-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ef4444; z-index: 4; } .zs-now:before { content: attr(data-t); position: absolute; top: 14px; left: -30px; background: #ef4444; color: #fff; font: 700 9px ui-monospace, monospace; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
@@ -33,7 +36,13 @@ header .hb { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 2
 .zs-nr { display: flex; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); cursor: pointer; } .zs-nr input { width: 22px; height: 22px; accent-color: var(--c); flex: none; } .zs-nr b { display: block; font-size: 13px; } .zs-nr small { font: 10.5px ui-monospace, monospace; color: var(--muted); } .zs-nr.over small { color: #ef4444; font-weight: 700; }
 .hint { color: var(--muted); font-size: 12px; }
 body.big .zs-it { font-size: 14px; } body.big .zs-m { font-size: 12px; } body.big .zs-nr b { font-size: 16px; } body.big .zs-next { width: 360px; }
+.zs-sp { flex: 1; } .zs-dd { position: relative; } .zs-ddb { border: 1px solid #94a3b8; border-radius: 6px; padding: 4px 10px; background: var(--panel); color: var(--ink); font: 700 12px Inter, system-ui, sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; } .zs-ddb.act, .zs-ddb[aria-expanded=true] { border-color: #b91c1c; } .zs-bd { background: #b91c1c; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px; }
+.zs-pop { position: absolute; top: calc(100% + 4px); right: 0; z-index: 40; width: 290px; max-height: 60vh; overflow: auto; background: var(--panel); border: 1px solid #94a3b8; border-radius: 8px; padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); animation: popIn 400ms cubic-bezier(.2, .8, .2, 1) both; transform-origin: top right; } @keyframes popIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .zs-pop { animation: none; } }
+.zs-pop label { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 4px; font-size: 12.5px; cursor: pointer; } .zs-pop label:hover { background: rgba(100, 116, 139, .14); } .zs-pop label i { width: 10px; height: 10px; border-radius: 50%; flex: none; } .zs-pop .zs-all { border-bottom: 1px solid var(--line); border-radius: 0; margin-bottom: 4px; padding-bottom: 6px; }
+.zs-tag { display: inline-flex; align-items: center; gap: 4px; background: #0f172a; color: #fff; border-radius: 12px; padding: 1px 3px 1px 10px; font-size: 11.5px; font-weight: 600; } .zs-tag button { border: 0; background: none; color: inherit; cursor: pointer; font-size: 14px; line-height: 1; padding: 0 5px; opacity: .8; } :root[data-theme="dark"] .zs-tag { background: #8ab4ff; color: #0b1220; }
+
 .dlg { position: fixed; inset: 0; background: rgba(15, 42, 71, .4); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.dlg { animation: dlgBg 400ms ease-out both; } .dlg > div { animation: dlgIn 400ms cubic-bezier(.2, .8, .2, 1) both; } @keyframes dlgBg { from { opacity: 0; } to { opacity: 1; } } @keyframes dlgIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } } @media (prefers-reduced-motion: reduce) { .dlg, .dlg > div { animation: none; } }
 .dlg > div { background: var(--panel); color: var(--ink); border-radius: 8px; padding: 16px; width: min(440px, 94vw); max-height: 92vh; overflow: auto; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); } .dlg h3 { margin: 0 0 8px; }
 .dlg label { display: block; margin: 8px 0; font-size: 12.5px; color: var(--muted); } .dlg input[type=text], .dlg input[type=datetime-local], .dlg select { width: 100%; padding: 6px; border: 1px solid #94a3b8; border-radius: 5px; background: var(--panel); margin-top: 3px; } .dlg .row { display: flex; gap: 8px; align-items: center; } .dlg .row input[type=number] { width: 64px; padding: 6px; border: 1px solid #94a3b8; border-radius: 5px; background: var(--panel); }
 .btn { border: 1px solid #94a3b8; background: var(--panel); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600; } .btn.primary { background: var(--red); border-color: var(--red); color: #fff; } .btn.danger { color: #b91c1c; border-color: #b91c1c; }
@@ -47,12 +56,14 @@ body.big .zs-it { font-size: 14px; } body.big .zs-m { font-size: 12px; } body.bi
 <body>
 <header>
   <h1>ZEITSTRAHL</h1>
+  <span id="ebHost"></span>
   <button class="hb" id="bImp" type="button">Laden</button>
   <button class="hb" id="bExp" type="button">Sichern</button>
   <button class="hb" id="bBig" type="button" title="Größere Schrift für den Beamer">Groß</button>
   <button class="hb" id="bFull" type="button">Vollbild</button>
   <button class="hb" id="bTheme" type="button">Dunkel</button>
   <span class="clock" id="clock" aria-live="off"></span>
+  <span class="hint" style="width:100%;color:rgba(255,255,255,.7);font-size:11px">Stand 03.12.2026 · mit Kippschalter, Administrativ-Ebene und Detailansicht</span>
   <input type="file" id="fImp" accept="application/json,.json" hidden>
 </header>
 <div class="zs-host" id="host"></div>
@@ -64,11 +75,13 @@ const KEY = 'kritis-zeitstrahl-v1';
 const ZS_THEMA = { lage: ['Lage und Führung', '#2563eb'], kraefte: ['Einsatzkräfte', '#16a34a'], logi: ['Logistik', '#d97706'], med: ['Medizin', '#dc2626'], gefahr: ['Gefahrstoff und Schaden', '#7c3aed'], komm: ['Kommunikation', '#0891b2'], sonst: ['Sonstiges', '#64748b'] };
 const ZS_ADM = { vp: ['Verpflegung und Unterkunft', '#a16207'], dok: ['Bericht und Dokumentation', '#475569'], pb: ['Presse und Behörden', '#be185d'] };
 const ZS_ALLE = Object.assign({}, ZS_THEMA, ZS_ADM), ZS_EBENE = { ta: 'Taktisch', ad: 'Administrativ' };
+const ZS_BER = { bev: 'Bevölkerung', ene: 'Energie', was: 'Wasserversorgung', ges: 'Gesundheit', pfl: 'Pflege und Soziales', ern: 'Ernährung', iuk: 'Information und Telekommunikation', tra: 'Transport und Verkehr', sta: 'Staat und Verwaltung', sic: 'Öffentliche Sicherheit', wir: 'Wirtschaft', umw: 'Umwelt', mel: 'Melde- und Berichtswesen', buma: 'BuMA' };
+const ZS_BER_KRIT = { ene: 'Ausfalldauer, Notstromverfügbarkeit', was: 'Versorgungskapazität, Restlaufzeit', ges: 'Versorgungskapazität, Patientensicherheit', pfl: 'Betreuungsbedarf, Versorgungsausfälle', iuk: 'Erreichbarkeit, Informationsversorgung', tra: 'Erreichbarkeit, Mobilität', umw: 'Schadstofffreisetzung, Umweltgefährdung' };
 const ZS_ART = { lb: 'Besprechung', au: 'Auftrag', nf: 'Nachforderung', ei: 'Eigene' };
-const fresh = () => ({ v: 1, past: 2, future: 6, stretch: true, hide: {}, ebene: 'ta', items: [] });
-let st = fresh();
+const fresh = () => ({ v: 1, past: 2, future: 6, stretch: true, hide: {}, bsel: {}, ebene: 'ta', items: [] });
+let st = fresh(), ddOpen = '';
 try { const r = localStorage.getItem(KEY); if (r) st = Object.assign(fresh(), JSON.parse(r)); } catch (e) { /* ohne Speicher weiter */ }
-if (!st.hide) st.hide = {}; if (st.ebene !== 'ad') st.ebene = 'ta'; if (!Array.isArray(st.items)) st.items = [];
+if (!st.hide) st.hide = {}; if (!st.bsel) st.bsel = {}; if (st.ebene !== 'ad') st.ebene = 'ta'; if (!Array.isArray(st.items)) st.items = [];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* voll oder gesperrt */ } };
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const hm = ms => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
@@ -89,21 +102,23 @@ function showMenu(x, y, items) {
 }
 
 function items(w) {
-  const out = st.items.map(m => { const s = Date.parse(m.start); return { own: m, art: m.art || 'ei', thema: ZS_ALLE[m.thema] ? m.thema : 'sonst', det: { kontakt: m.kontakt, ort: m.ort, anzahl: m.anzahl, notiz: m.notiz }, start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done }; }).filter(o => isFinite(o.start));
+  const out = st.items.map(m => { const s = Date.parse(m.start); return { own: m, art: m.art || 'ei', thema: ZS_ALLE[m.thema] ? m.thema : 'sonst', bereich: ZS_BER[m.bereich] ? m.bereich : '', det: { kontakt: m.kontakt, ort: m.ort, anzahl: m.anzahl, notiz: m.notiz }, start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done }; }).filter(o => isFinite(o.start));
   out.forEach(it => { it.over = !it.done && it.end < w.now; });
   out.forEach(it => { it.ebene = ZS_ADM[it.thema] ? 'ad' : 'ta'; });
-  return out.filter(it => !st.hide[it.thema] && it.ebene === (st.ebene === 'ad' ? 'ad' : 'ta')).sort((a, b) => a.start - b.start);
+  const bsel = Object.keys(st.bsel).filter(k => st.bsel[k]);
+  return out.filter(it => !st.hide[it.thema] && it.ebene === (st.ebene === 'ad' ? 'ad' : 'ta') && (!bsel.length || bsel.includes(it.bereich))).sort((a, b) => a.start - b.start);
 }
 function toggle(it, v) { it.own.done = v; it.own.doneAt = v ? new Date().toISOString() : ''; persist(); draw(); }
 
 function dialog(m) {
-  const isNew = !m; m = m || { title: '', start: new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', thema: 'sonst', who: '', kontakt: '', ort: '', anzahl: '', notiz: '' };
+  const isNew = !m; m = m || { title: '', start: new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', thema: 'sonst', who: '', kontakt: '', ort: '', anzahl: '', notiz: '', bereich: '' };
   const tIn = el('input', { type: 'text', value: m.title, placeholder: 'z. B. Ablösung EA Süd', 'aria-label': 'Titel' }), sIn = el('input', { type: 'datetime-local', value: toLocalInput(Date.parse(m.start)), 'aria-label': 'Beginn' });
   const dh = el('input', { type: 'number', min: '0', max: '99', value: String(Math.floor((m.dur || 0) / 60)), 'aria-label': 'Stunden' }), dm = el('input', { type: 'number', min: '0', max: '59', value: String((m.dur || 0) % 60), 'aria-label': 'Minuten' }), wIn = el('input', { type: 'text', value: m.who || '', placeholder: 'z. B. EL, S3', 'aria-label': 'Zuständig' });
   let mode = (m.dur || 0) > 0 ? 'dur' : 'pt', thema = ZS_ALLE[m.thema] ? m.thema : 'sonst', ebene = ZS_ADM[thema] ? 'ad' : 'ta';
   const durRow = el('div', { class: 'row' }, el('span', { text: 'Dauer' }), dh, el('span', { text: 'h' }), dm, el('span', { text: 'min' }));
   const seg = (opts, get, set) => { const box = el('div', { class: 'seg3' }); const d = () => box.replaceChildren(...opts.map(([k, t, c]) => el('button', { type: 'button', class: get() === k ? 'on' : '', style: c && get() === k ? 'background:' + c + ';border-color:' + c : null, text: t, onclick: () => { set(k); d(); } }))); d(); return box; };
   const modeSeg = seg([['pt', 'Zeitpunkt'], ['dur', 'Mit Dauer']], () => mode, k => { mode = k; durRow.hidden = k !== 'dur'; }); durRow.hidden = mode !== 'dur';
+  const bSel = el('select', { 'aria-label': 'Wirkungsbereich' }, el('option', { value: '', text: '– keiner –' }), ...Object.entries(ZS_BER).map(([k, v]) => el('option', { value: k, text: v, selected: m.bereich === k ? 'selected' : null }))); bSel.style.cssText = '';
   const themaBox = el('div'), adBox = el('div'), kIn = el('input', { type: 'text', value: m.kontakt || '', placeholder: 'Name, Telefon oder Funkkanal', 'aria-label': 'Ansprechpartner' }), oIn = el('input', { type: 'text', value: m.ort || '', placeholder: 'z. B. Verpflegungsstelle', 'aria-label': 'Ort' }), aIn = el('input', { type: 'number', min: '0', value: m.anzahl || '', 'aria-label': 'Anzahl Personen' }), nIn = el('textarea', { rows: '2', 'aria-label': 'Notiz', style: 'width:100%;padding:6px;border:1px solid #94a3b8;border-radius:5px;background:var(--panel);color:var(--ink);margin-top:3px' }); nIn.value = m.notiz || '';
   const drawThema = () => { themaBox.replaceChildren(seg(Object.entries(ebene === 'ad' ? ZS_ADM : ZS_THEMA).map(([k, v]) => [k, v[0], v[1]]), () => thema, k => { thema = k; })); adBox.hidden = ebene !== 'ad'; artRow.hidden = ebene === 'ad'; };
   const ebSeg = seg(Object.entries(ZS_EBENE), () => ebene, k => { if (k !== ebene) { ebene = k; thema = k === 'ad' ? 'vp' : 'sonst'; drawThema(); } });
@@ -112,12 +127,12 @@ function dialog(m) {
   const close = () => dlg.remove(), artRow = el('label', {}, 'Art', artSel); drawThema();
   const ok = () => {
     const ms = new Date(sIn.value).getTime(); if (!tIn.value.trim() || !isFinite(ms)) { say('Bitte Titel und Beginn eintragen.', 3000); return; }
-    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art: ebene === 'ad' ? 'ei' : artSel.value, thema, who: wIn.value.trim(), kontakt: ebene === 'ad' ? kIn.value.trim() : '', ort: ebene === 'ad' ? oIn.value.trim() : '', anzahl: ebene === 'ad' ? aIn.value : '', notiz: ebene === 'ad' ? nIn.value.trim() : '' };
+    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art: ebene === 'ad' ? 'ei' : artSel.value, thema, who: wIn.value.trim(), bereich: bSel.value, kontakt: ebene === 'ad' ? kIn.value.trim() : '', ort: ebene === 'ad' ? oIn.value.trim() : '', anzahl: ebene === 'ad' ? aIn.value : '', notiz: ebene === 'ad' ? nIn.value.trim() : '' };
     if (isNew) st.items.push(Object.assign({ id: uid(), done: false, doneAt: '' }, d)); else Object.assign(m, d);
     close(); persist(); draw();
   };
   const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', {}, el('h3', { text: isNew ? 'Neuer Meilenstein' : 'Meilenstein ändern' }),
-    el('label', {}, 'Titel', tIn), el('label', {}, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Ebene' }), ebSeg, el('div', { class: 'hint', text: 'Thema (bestimmt die Farbe)' }), themaBox, artRow, el('label', {}, 'Zuständig', wIn), adBox,
+    el('label', {}, 'Titel', tIn), el('label', {}, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Ebene' }), ebSeg, el('div', { class: 'hint', text: 'Thema (bestimmt die Farbe)' }), themaBox, artRow, el('label', {}, 'Zuständig', wIn), el('label', {}, 'Wirkungsbereich', bSel), adBox,
     el('div', { class: 'row', style: 'margin-top:12px' }, isNew ? null : el('button', { class: 'btn danger', type: 'button', text: 'Löschen', onclick: () => { st.items = st.items.filter(x => x !== m); close(); persist(); draw(); } }), el('button', { class: 'btn', type: 'button', style: 'margin-left:auto', text: 'Abbrechen', onclick: close }), el('button', { class: 'btn primary', type: 'button', text: 'Speichern', onclick: ok }))));
   dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); }); dlg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); ok(); } });
   document.body.append(dlg); tIn.focus();
@@ -130,7 +145,7 @@ function detail(it) {
   const row = (k, v) => v ? el('div', { class: 'zd-r' }, el('span', { class: 'zd-k', text: k }), el('span', { class: 'zd-v', text: String(v) })) : null;
   const close = () => dlg.remove();
   const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', { class: 'zd', style: '--c:' + c }, el('h3', { text: it.title }),
-    row('Thema', ZS_ALLE[it.thema][0]), row('Ebene', ZS_EBENE[it.ebene]), it.ebene === 'ad' ? null : row('Art', ZS_ART[it.art]),
+    row('Thema', ZS_ALLE[it.thema][0]), row('Wirkungsbereich', it.bereich ? ZS_BER[it.bereich] : ''), row('Bewertungskriterien', it.bereich ? ZS_BER_KRIT[it.bereich] : ''), row('Ebene', ZS_EBENE[it.ebene]), it.ebene === 'ad' ? null : row('Art', ZS_ART[it.art]),
     row('Beginn', new Date(it.start).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'), dur ? row('Dauer', Math.floor(dur / 60) ? Math.floor(dur / 60) + ' h ' + (dur % 60 ? dur % 60 + ' min' : '') : dur + ' min') : null,
     row('Zuständig', it.who), row('Status', status), row('Ansprechpartner', r.kontakt), row('Ort', r.ort), row('Personen', r.anzahl), row('Notiz', r.notiz), row('Erledigt', r.doneAt ? hm(Date.parse(r.doneAt)) + ' Uhr' : ''),
     el('div', { class: 'row', style: 'margin-top:12px' }, el('button', { class: 'btn', type: 'button', text: it.done ? 'Wieder offen' : 'Erledigt', onclick: () => { close(); toggle(it, !it.done); } }), el('button', { class: 'btn primary', type: 'button', text: 'Bearbeiten …', onclick: () => { close(); dialog(r); } }), el('button', { class: 'btn', type: 'button', style: 'margin-left:auto', text: 'Schließen', onclick: close }))));
@@ -166,16 +181,30 @@ function draw() {
   const sw = (k, mn, mx, lbl) => el('span', { class: 'zs-st' }, el('button', { type: 'button', 'aria-label': lbl + ' kürzer', text: '−', onclick: () => { st[k] = Math.max(mn, st[k] - 1); persist(); draw(); } }), el('b', { text: st[k] + ' h' }), el('button', { type: 'button', 'aria-label': lbl + ' länger', text: '+', onclick: () => { st[k] = Math.min(mx, st[k] + 1); persist(); draw(); } }));
   const lgb = (k, label, col) => el('button', { type: 'button', class: 'zs-lg' + (st.hide[k] ? ' off' : ''), style: '--c:' + col, title: label + ': ein- oder ausblenden', 'aria-pressed': String(!st.hide[k]), onclick: () => { if (st.hide[k]) delete st.hide[k]; else st.hide[k] = true; persist(); draw(); } }, el('i'), label);
   const isAd = st.ebene === 'ad', sw2 = el('button', { type: 'button', class: 'zs-sw', role: 'switch', 'aria-checked': String(isAd), 'aria-label': 'Ebene: operativ-taktisch oder administrativ-organisatorisch', title: 'Ebene umschalten', onclick: () => { st.ebene = isAd ? 'ta' : 'ad'; persist(); draw(); } }, el('span', { class: isAd ? '' : 'on', text: 'Operativ-taktisch' }), el('span', { class: 'tr' }), el('span', { class: isAd ? 'on' : '', text: 'Administrativ-organisatorisch' }));
-  const leg = el('span', { class: 'zs-leg' }, sw2, ...Object.entries(isAd ? ZS_ADM : ZS_THEMA).map(([k, v]) => lgb(k, v[0], v[1])));
+  $('#ebHost').replaceChildren(sw2);
+  const tagBtn = (label, off) => el('span', { class: 'zs-tag' }, label, el('button', { type: 'button', 'aria-label': label + ' entfernen', text: '×', onclick: off }));
+  const mkDd = (id, label, count, items, onAll, allOn, allText) => {
+    const open = ddOpen === id, b = el('button', { type: 'button', class: 'zs-ddb' + (count ? ' act' : ''), 'aria-expanded': String(open), 'aria-haspopup': 'true', onclick: e => { e.stopPropagation(); ddOpen = open ? '' : id; draw(); } }, label, count ? el('span', { class: 'zs-bd', text: String(count) }) : null, ' ▾');
+    const pop = open ? el('div', { class: 'zs-pop', role: 'group', 'aria-label': label, onclick: e => e.stopPropagation() }, el('label', { class: 'zs-all' }, el('input', { type: 'checkbox', checked: allOn, onchange: onAll }), el('b', { text: allText })), ...items) : null;
+    return el('span', { class: 'zs-dd' }, b, pop);
+  };
+  const ck = (label, on, onchange, col) => el('label', {}, el('input', { type: 'checkbox', checked: on, onchange }), col ? el('i', { style: 'background:' + col }) : null, label);
+  const bKeys = Object.keys(ZS_BER), bCnt = Object.keys(st.bsel).length;
+  const setB = (k, on) => { if (on) st.bsel[k] = true; else delete st.bsel[k]; if (Object.keys(st.bsel).length >= bKeys.length) st.bsel = {}; persist(); draw(); };
+  const ddBer = mkDd('ber', 'Wirkungsbereich', bCnt, bKeys.map(k => ck(ZS_BER[k], !!st.bsel[k], e => setB(k, e.target.checked))), () => { st.bsel = {}; persist(); draw(); }, !bCnt, 'Alle Bereiche');
+  const tList = Object.entries(isAd ? ZS_ADM : ZS_THEMA), tHidden = tList.filter(([k]) => st.hide[k]).length;
+  const ddThema = mkDd('thema', 'Thema', tHidden, tList.map(([k, v]) => ck(v[0], !st.hide[k], e => { if (e.target.checked) delete st.hide[k]; else st.hide[k] = true; persist(); draw(); }, v[1])), () => { tList.forEach(([k]) => delete st.hide[k]); persist(); draw(); }, !tHidden, 'Alle Themen');
+  const tags = [...Object.keys(st.bsel).map(k => tagBtn(ZS_BER[k], () => setB(k, false))), ...tList.filter(([k]) => st.hide[k]).map(([k, v]) => tagBtn('ohne ' + v[0], () => { delete st.hide[k]; persist(); draw(); }))];
   const ctl = el('div', { class: 'zs-ctl' }, el('span', { class: 'zs-g' }, 'Rückblick', sw('past', 0, 24, 'Rückblick')), el('span', { class: 'zs-g' }, 'Ausblick', sw('future', 1, 72, 'Ausblick')),
     ...[1, 2, 6, 12, 24].map(h => el('button', { type: 'button', class: 'zs-pill' + (st.future === h ? ' on' : ''), text: h + ' h', title: 'Ausblick ' + h + ' Stunden', onclick: () => { st.future = h; persist(); draw(); } })),
     el('button', { type: 'button', class: 'zs-pill' + (!st.stretch ? ' on' : ''), text: 'linear', onclick: () => { st.stretch = false; persist(); draw(); } }), el('button', { type: 'button', class: 'zs-pill' + (st.stretch ? ' on' : ''), text: 'Zukunft gedehnt', onclick: () => { st.stretch = true; persist(); draw(); } }),
-    leg, el('button', { type: 'button', class: 'zs-add', text: '+ Meilenstein', onclick: () => dialog() }));
+    el('span', { class: 'zs-sp' }), ddBer, ddThema, ...tags,
+    el('button', { type: 'button', class: 'zs-add', text: '+ Meilenstein', onclick: () => dialog() }));
   const open = its.filter(i => !i.done).sort((a, b) => (a.over === b.over ? a.start - b.start : a.over ? -1 : 1)).slice(0, big ? 8 : 6);
   const nrow = it => el('label', { class: 'zs-nr' + (it.over ? ' over' : ''), style: '--c:' + ZS_ALLE[it.thema][1] }, el('input', { type: 'checkbox', 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', {}, el('b', { text: it.title }), el('small', { text: hm(it.start) + ' · ' + (it.start <= now ? 'seit ' + Math.max(1, Math.round((now - it.start) / 60000)) + ' min' : 'in ' + Math.round((it.start - now) / 60000) + ' min') })));
   const next = wide ? el('div', { class: 'zs-next' }, el('div', { class: 'zs-nh', text: 'ALS NÄCHSTES' }), ...(open.length ? open.map(nrow) : [el('div', { class: 'hint', text: st.items.length ? 'Alles erledigt.' : 'Noch kein Meilenstein. Mit „+ Meilenstein“ anlegen.' })])) : null;
   const scroller = el('div', { class: 'zs-scroll' }, axis), keep = host.querySelector('.zs-scroll'), sy = keep ? keep.scrollTop : 0;
-  host.replaceChildren(el('div', { class: 'zs-main' }, ctl, scroller), next); scroller.scrollTop = sy;
+  host.replaceChildren(...[el('div', { class: 'zs-main' }, ctl, scroller), next].filter(Boolean)); scroller.scrollTop = sy;
 }
 
 /* Kopfzeile */
@@ -189,7 +218,8 @@ const setTheme = d => { document.documentElement.setAttribute('data-theme', d ? 
 $('#bTheme').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
 let dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, big = false; try { const a = localStorage.getItem(KEY + '-dark'); if (a != null) dark = a === '1'; big = localStorage.getItem(KEY + '-big') === '1'; } catch (e) { /* egal */ }
 setTheme(dark); document.body.classList.toggle('big', big);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.querySelector('.dlg'); if (d) d.remove(); } });
+document.addEventListener('click', () => { if (ddOpen) { ddOpen = ''; draw(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = ''; draw(); } if (e.key === 'Escape') { const d = document.querySelector('.dlg'); if (d) d.remove(); } });
 window.addEventListener('resize', () => { clearTimeout(window.__rt); window.__rt = setTimeout(draw, 120); });
 window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { st = Object.assign(fresh(), JSON.parse(e.newValue)); draw(); } catch (x) { /* egal */ } } });
 setInterval(clock, 1000); setInterval(() => { if (!document.hidden && !document.querySelector('.dlg')) draw(); }, 20000); clock(); draw();
