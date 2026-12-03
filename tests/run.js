@@ -452,9 +452,12 @@ async function seite(b, q, w, h) {
     await p.goto('file://' + path.resolve(__dirname, '../src/public/kritis-zeitstrahl.html')); await p.waitForFunction(() => window.__zs); await p.waitForTimeout(400);
     await p.evaluate(() => { const n = Date.now(); window.__zs.st.items = [{ id: 'a', title: 'Notstrom', start: new Date(n + 2e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', bereich: 'ene', done: false }, { id: 'b', title: 'Lagebericht', start: new Date(n + 5e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', bereich: 'mel', done: false }, { id: 'c', title: 'Ohne', start: new Date(n + 9e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', done: false }]; window.__zs.draw(); });
     await p.waitForTimeout(400); const n0 = await p.locator('.zs-it').count();
-    await p.click('.zs-bc:text-is("Energie")'); await p.waitForTimeout(250); const n1 = await p.locator('.zs-it').count();
-    await p.click('.zs-bc:text-is("BuMA")'); await p.click('.zs-bc:text-is("Melde- und Berichtswesen")'); await p.waitForTimeout(250); const n2 = await p.locator('.zs-it').count();
-    await p.click('.zs-bc:text-is("Alle anzeigen")'); await p.waitForTimeout(250); const n3 = await p.locator('.zs-it').count();
+    await p.click('.zs-ddb:has-text("Wirkungsbereich")'); await p.waitForTimeout(450); assert.ok(await p.locator('.zs-pop input').count() === 15, 'Liste mit 14 Bereichen und Alle');
+    await p.locator('.zs-pop label', { hasText: 'Energie' }).click(); await p.waitForTimeout(250); const n1 = await p.locator('.zs-it').count();
+    await p.locator('.zs-pop label', { hasText: 'BuMA' }).click(); await p.locator('.zs-pop label', { hasText: 'Melde- und Berichtswesen' }).click(); await p.waitForTimeout(250); const n2 = await p.locator('.zs-it').count();
+    await p.locator('.zs-pop .zs-all').click(); await p.waitForTimeout(250); const n3 = await p.locator('.zs-it').count();
+    await p.keyboard.press('Escape'); await p.waitForTimeout(250); assert.strictEqual(await p.locator('.zs-pop').count(), 0, 'Escape schließt die Liste');
+    await p.click('.zs-ddb:has-text("Thema")'); await p.waitForTimeout(450); await p.locator('.zs-pop label', { hasText: 'Logistik' }).click(); await p.waitForTimeout(250); assert.strictEqual(await p.locator('.zs-it').count(), 0, 'Thema über Liste ausgeblendet'); await p.locator('.zs-pop .zs-all').click(); await p.waitForTimeout(250); assert.strictEqual(await p.locator('.zs-it').count(), 3, 'Alle Themen wieder da'); await p.mouse.click(5, 400); await p.waitForTimeout(250);
     assert.deepStrictEqual([n0, n1, n2, n3], [3, 1, 2, 3], 'Filter Wirkungsbereich: ' + [n0, n1, n2, n3]); assert.ok(!(await p.locator('body').innerText()).includes('null'), 'kein null');
     await p.click('.zs-add'); await p.waitForTimeout(300); assert.ok(await p.locator('select[aria-label="Wirkungsbereich"]').count() === 1, 'Dialog mit Wirkungsbereich');
     assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
