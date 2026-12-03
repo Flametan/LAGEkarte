@@ -447,6 +447,18 @@ async function seite(b, q, w, h) {
     assert.ok(await q.evaluate(() => { const a = window.__lage.state.auftraege[0]; return a.title === 'Wasser sichern, Hydrant 14' && a.thema === 'logi'; }), 'Auftrag im Detail bearbeitet');
     assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
   });
+  await t('Wirkungsbereiche als Auswahlkriterium (eigenes Programm und Lagekarte), kein null', async () => {
+    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
+    await p.goto('file://' + path.resolve(__dirname, '../src/public/kritis-zeitstrahl.html')); await p.waitForFunction(() => window.__zs); await p.waitForTimeout(400);
+    await p.evaluate(() => { const n = Date.now(); window.__zs.st.items = [{ id: 'a', title: 'Notstrom', start: new Date(n + 2e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', bereich: 'ene', done: false }, { id: 'b', title: 'Lagebericht', start: new Date(n + 5e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', bereich: 'mel', done: false }, { id: 'c', title: 'Ohne', start: new Date(n + 9e6).toISOString(), dur: 0, art: 'ei', thema: 'logi', done: false }]; window.__zs.draw(); });
+    await p.waitForTimeout(400); const n0 = await p.locator('.zs-it').count();
+    await p.click('.zs-bc:text-is("Energie")'); await p.waitForTimeout(250); const n1 = await p.locator('.zs-it').count();
+    await p.click('.zs-bc:text-is("BuMA")'); await p.click('.zs-bc:text-is("Melde- und Berichtswesen")'); await p.waitForTimeout(250); const n2 = await p.locator('.zs-it').count();
+    await p.click('.zs-bc:text-is("Alle anzeigen")'); await p.waitForTimeout(250); const n3 = await p.locator('.zs-it').count();
+    assert.deepStrictEqual([n0, n1, n2, n3], [3, 1, 2, 3], 'Filter Wirkungsbereich: ' + [n0, n1, n2, n3]); assert.ok(!(await p.locator('body').innerText()).includes('null'), 'kein null');
+    await p.click('.zs-add'); await p.waitForTimeout(300); assert.ok(await p.locator('select[aria-label="Wirkungsbereich"]').count() === 1, 'Dialog mit Wirkungsbereich');
+    assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
+  });
   await t('Lagebesprechung in der Kopfzeile: Stunden und min mit Leerzeichen, kein null', async () => {
     const p = await seite(b, '', 1700, 900); await p.evaluate(() => { window.__lage.state.meeting.nextIso = new Date(Date.now() + (104 * 60 + 44) * 1000).toISOString(); }); await p.waitForTimeout(1500);
     const tx = await p.$eval('#mtLine', e => e.textContent); assert.ok(/in 1 h 4[34] min$/.test(tx) && !tx.includes('null'), tx); await p.close();
