@@ -425,6 +425,22 @@ async function seite(b, q, w, h) {
     await p.reload(); await p.waitForTimeout(400); assert.ok(await p.locator('.zs-it.done').count() === 1 && await p.evaluate(() => window.__zs.st.future) === 12, 'nach dem Neuladen noch da');
     assert.deepStrictEqual(er, []); await ctx.close();
   });
+  await t('Administrative Ebene: Eintrag mit Kontakt, Ort, Personen und Notiz, Ebenen getrennt ausblendbar (eigenes Programm und Lagekarte)', async () => {
+    const ctx = await b.newContext({ viewport: { width: 1400, height: 800 } }), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
+    await p.goto('file://' + path.resolve(__dirname, '..', 'src', 'public', 'kritis-zeitstrahl.html')); await p.waitForTimeout(400);
+    await p.click('.zs-add'); await p.fill('.dlg input[type=text]', 'Pressetermin'); await p.locator('.dlg .seg3').nth(1).locator('button').nth(1).click(); await p.locator('.dlg .seg3').nth(2).locator('button').nth(2).click();
+    await p.fill('.dlg input[aria-label="Ansprechpartner"]', 'Frau Weber, 0171 1234'); await p.fill('.dlg input[aria-label="Ort"]', 'Pressezentrum'); await p.fill('.dlg input[aria-label="Anzahl Personen"]', '12'); await p.fill('.dlg textarea', 'Statement vorbereiten'); await p.click('.dlg .btn.primary');
+    const m = await p.evaluate(() => window.__zs.st.items[0]); assert.ok(m.thema === 'pb' && m.kontakt === 'Frau Weber, 0171 1234' && m.ort === 'Pressezentrum' && m.anzahl === '12' && m.notiz === 'Statement vorbereiten', 'Felder gespeichert: ' + JSON.stringify(m));
+    assert.ok(await p.locator('.zs-it.ad').count() === 1, 'administrativ gestrichelt'); assert.ok((await p.locator('.zs-it.ad').getAttribute('title')).includes('Kontakt: Frau Weber'), 'Kontakt im Tooltip');
+    await p.click('.zs-lg[title^="Administrativ"]'); await p.waitForTimeout(200); assert.strictEqual(await p.locator('.zs-it.ad').count(), 0, 'Ebene Administrativ ausgeblendet'); await p.click('.zs-lg[title^="Administrativ"]');
+    assert.ok(await p.locator('.zs-it.ad').count() === 1, 'wieder eingeblendet');
+    const q = await ctx.newPage(); q.on('pageerror', e => er.push(e.message)); await q.goto(FILE + '?rolle=S2'); await q.waitForFunction(() => window.__lage); await q.waitForTimeout(500);
+    await q.evaluate(() => { window.__lage.state.meilensteine = [{ id: 'z1', title: 'Verpflegung Schicht 2', start: new Date(Date.now() + 3600000).toISOString(), dur: 30, art: 'ei', thema: 'vp', who: 'S4', kontakt: '', ort: 'Halle 3', anzahl: '40', notiz: '', done: false, doneAt: '' }, { id: 'z2', title: 'Pumpe', start: new Date(Date.now() + 7200000).toISOString(), dur: 0, art: 'nf', thema: 'logi', who: '', done: false, doneAt: '' }]; });
+    await q.click('#zsTab'); await q.waitForTimeout(600); assert.ok(await q.locator('#zsBody .zs-it.ad', { hasText: 'Verpflegung' }).count() === 1, 'Lagekarte zeigt administrativen Eintrag');
+    await q.click('#zsBody .zs-lg[title^="Administrativ"]'); await q.waitForTimeout(300); assert.ok(await q.locator('#zsBody .zs-it.ad').count() === 0 && await q.locator('#zsBody .zs-it', { hasText: 'Pumpe' }).count() === 1, 'Ebene getrennt ausblendbar');
+    await q.click('#zsBody .zs-add'); assert.ok(await q.locator('.zsdlg .seg3').count() >= 2, 'Dialog mit Ebene und Thema'); await q.keyboard.press('Escape');
+    assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
+  });
   await t('Lagebesprechung in der Kopfzeile: Stunden und min mit Leerzeichen, kein null', async () => {
     const p = await seite(b, '', 1700, 900); await p.evaluate(() => { window.__lage.state.meeting.nextIso = new Date(Date.now() + (104 * 60 + 44) * 1000).toISOString(); }); await p.waitForTimeout(1500);
     const tx = await p.$eval('#mtLine', e => e.textContent); assert.ok(/in 1 h 4[34] min$/.test(tx) && !tx.includes('null'), tx); await p.close();
