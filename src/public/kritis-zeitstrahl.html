@@ -7,7 +7,7 @@
 <style>
 :root { --bg: #eef2f7; --panel: #ffffff; --ink: #0f172a; --muted: #475569; --line: #d5dde8; --red: #b71c1c; color-scheme: light; }
 :root[data-theme="dark"] { --bg: #0b1220; --panel: #111a2b; --ink: #e6ebf2; --muted: #9aa8bb; --line: #2a3850; --red: #c62828; color-scheme: dark; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 14px Inter, system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
 button, select, input { font: inherit; color: var(--ink); }
@@ -25,6 +25,8 @@ header .hb { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 2
 .zs-line { position: absolute; left: 0; right: 0; height: 3px; background: #475569; } .zs-bar { position: absolute; height: 12px; border-radius: 6px; } .zs-con { position: absolute; width: 2px; margin-left: -1px; }
 .zs-it { position: absolute; background: var(--panel); border: 1px solid var(--c); border-left: 4px solid var(--c); border-radius: 5px; padding: 2px 5px; overflow: hidden; line-height: 1.2; font-size: 11.5px; } .zs-t { display: flex; align-items: flex-start; gap: 4px; font-weight: 600; } .zs-t input { accent-color: var(--c); margin: 1px 0 0; width: 14px; height: 14px; flex: none; } .zs-tt { overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .zs-m { font: 9.5px ui-monospace, monospace; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zs-it.ad { border-style: dashed; border-left-style: solid; background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(148, 163, 184, .13) 7px 9px), var(--panel); } .zs-sep { color: var(--muted); align-self: center; } .zd h3 { border-left: 6px solid var(--c); padding-left: 8px; } .zd-r { display: flex; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 13px; } .zd-k { flex: none; width: 118px; color: var(--muted); } .zd-v { flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
+.zs-sw { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: 700 11.5px Inter, system-ui, sans-serif; color: var(--muted); cursor: pointer; } .zs-sw:disabled { cursor: default; } .zs-sw .tr { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #0f172a; flex: none; transition: background .15s; } .zs-sw .tr:after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; } .zs-sw[aria-checked=true] .tr { background: #a16207; } .zs-sw[aria-checked=true] .tr:after { transform: translateX(16px); } .zs-sw .on { color: var(--ink); } @media (prefers-reduced-motion: reduce) { .zs-sw .tr, .zs-sw .tr:after { transition: none; } }
 .zs-it.done, .zs-bar.done, .zs-con.done { opacity: .42; filter: grayscale(.85); } .zs-it.over, .zs-bar.over { box-shadow: 0 0 0 2px #ef4444; }
 .zs-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ef4444; z-index: 4; } .zs-now:before { content: attr(data-t); position: absolute; top: 14px; left: -30px; background: #ef4444; color: #fff; font: 700 9px ui-monospace, monospace; padding: 1px 5px; border-radius: 2px; white-space: nowrap; }
 .zs-next { width: 280px; flex: none; border-left: 2px solid #0f172a; background: var(--panel); padding: 8px 12px; overflow: auto; } .zs-nh { font: 700 10px ui-monospace, monospace; letter-spacing: .12em; color: var(--muted); margin-bottom: 4px; }
@@ -60,11 +62,13 @@ body.big .zs-it { font-size: 14px; } body.big .zs-m { font-size: 12px; } body.bi
 /* Eigenständiger Zeitstrahl: nur eigene Meilensteine, Daten im Browser (localStorage), Sichern und Laden als Datei. */
 const KEY = 'kritis-zeitstrahl-v1';
 const ZS_THEMA = { lage: ['Lage und Führung', '#2563eb'], kraefte: ['Einsatzkräfte', '#16a34a'], logi: ['Logistik', '#d97706'], med: ['Medizin', '#dc2626'], gefahr: ['Gefahrstoff und Schaden', '#7c3aed'], komm: ['Kommunikation', '#0891b2'], sonst: ['Sonstiges', '#64748b'] };
+const ZS_ADM = { vp: ['Verpflegung und Unterkunft', '#a16207'], dok: ['Bericht und Dokumentation', '#475569'], pb: ['Presse und Behörden', '#be185d'] };
+const ZS_ALLE = Object.assign({}, ZS_THEMA, ZS_ADM), ZS_EBENE = { ta: 'Taktisch', ad: 'Administrativ' };
 const ZS_ART = { lb: 'Besprechung', au: 'Auftrag', nf: 'Nachforderung', ei: 'Eigene' };
-const fresh = () => ({ v: 1, past: 2, future: 6, stretch: true, hide: {}, items: [] });
+const fresh = () => ({ v: 1, past: 2, future: 6, stretch: true, hide: {}, ebene: 'ta', items: [] });
 let st = fresh();
 try { const r = localStorage.getItem(KEY); if (r) st = Object.assign(fresh(), JSON.parse(r)); } catch (e) { /* ohne Speicher weiter */ }
-if (!st.hide) st.hide = {}; if (!Array.isArray(st.items)) st.items = [];
+if (!st.hide) st.hide = {}; if (st.ebene !== 'ad') st.ebene = 'ta'; if (!Array.isArray(st.items)) st.items = [];
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* voll oder gesperrt */ } };
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const hm = ms => new Date(ms).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
@@ -85,36 +89,53 @@ function showMenu(x, y, items) {
 }
 
 function items(w) {
-  const out = st.items.map(m => { const s = Date.parse(m.start); return { own: m, art: m.art || 'ei', thema: ZS_THEMA[m.thema] ? m.thema : 'sonst', start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done }; }).filter(o => isFinite(o.start));
+  const out = st.items.map(m => { const s = Date.parse(m.start); return { own: m, art: m.art || 'ei', thema: ZS_ALLE[m.thema] ? m.thema : 'sonst', det: { kontakt: m.kontakt, ort: m.ort, anzahl: m.anzahl, notiz: m.notiz }, start: s, end: s + (m.dur || 0) * 60000, title: m.title || 'Meilenstein', who: m.who, done: !!m.done }; }).filter(o => isFinite(o.start));
   out.forEach(it => { it.over = !it.done && it.end < w.now; });
-  return out.filter(it => !st.hide[it.thema]).sort((a, b) => a.start - b.start);
+  out.forEach(it => { it.ebene = ZS_ADM[it.thema] ? 'ad' : 'ta'; });
+  return out.filter(it => !st.hide[it.thema] && it.ebene === (st.ebene === 'ad' ? 'ad' : 'ta')).sort((a, b) => a.start - b.start);
 }
 function toggle(it, v) { it.own.done = v; it.own.doneAt = v ? new Date().toISOString() : ''; persist(); draw(); }
 
 function dialog(m) {
-  const isNew = !m; m = m || { title: '', start: new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', thema: 'sonst', who: '' };
+  const isNew = !m; m = m || { title: '', start: new Date(Math.ceil(Date.now() / 900000) * 900000).toISOString(), dur: 0, art: 'ei', thema: 'sonst', who: '', kontakt: '', ort: '', anzahl: '', notiz: '' };
   const tIn = el('input', { type: 'text', value: m.title, placeholder: 'z. B. Ablösung EA Süd', 'aria-label': 'Titel' }), sIn = el('input', { type: 'datetime-local', value: toLocalInput(Date.parse(m.start)), 'aria-label': 'Beginn' });
   const dh = el('input', { type: 'number', min: '0', max: '99', value: String(Math.floor((m.dur || 0) / 60)), 'aria-label': 'Stunden' }), dm = el('input', { type: 'number', min: '0', max: '59', value: String((m.dur || 0) % 60), 'aria-label': 'Minuten' }), wIn = el('input', { type: 'text', value: m.who || '', placeholder: 'z. B. EL, S3', 'aria-label': 'Zuständig' });
-  let mode = (m.dur || 0) > 0 ? 'dur' : 'pt', thema = ZS_THEMA[m.thema] ? m.thema : 'sonst';
+  let mode = (m.dur || 0) > 0 ? 'dur' : 'pt', thema = ZS_ALLE[m.thema] ? m.thema : 'sonst', ebene = ZS_ADM[thema] ? 'ad' : 'ta';
   const durRow = el('div', { class: 'row' }, el('span', { text: 'Dauer' }), dh, el('span', { text: 'h' }), dm, el('span', { text: 'min' }));
   const seg = (opts, get, set) => { const box = el('div', { class: 'seg3' }); const d = () => box.replaceChildren(...opts.map(([k, t, c]) => el('button', { type: 'button', class: get() === k ? 'on' : '', style: c && get() === k ? 'background:' + c + ';border-color:' + c : null, text: t, onclick: () => { set(k); d(); } }))); d(); return box; };
   const modeSeg = seg([['pt', 'Zeitpunkt'], ['dur', 'Mit Dauer']], () => mode, k => { mode = k; durRow.hidden = k !== 'dur'; }); durRow.hidden = mode !== 'dur';
-  const themaSeg = seg(Object.entries(ZS_THEMA).map(([k, v]) => [k, v[0], v[1]]), () => thema, k => { thema = k; });
+  const themaBox = el('div'), adBox = el('div'), kIn = el('input', { type: 'text', value: m.kontakt || '', placeholder: 'Name, Telefon oder Funkkanal', 'aria-label': 'Ansprechpartner' }), oIn = el('input', { type: 'text', value: m.ort || '', placeholder: 'z. B. Verpflegungsstelle', 'aria-label': 'Ort' }), aIn = el('input', { type: 'number', min: '0', value: m.anzahl || '', 'aria-label': 'Anzahl Personen' }), nIn = el('textarea', { rows: '2', 'aria-label': 'Notiz', style: 'width:100%;padding:6px;border:1px solid #94a3b8;border-radius:5px;background:var(--panel);color:var(--ink);margin-top:3px' }); nIn.value = m.notiz || '';
+  const drawThema = () => { themaBox.replaceChildren(seg(Object.entries(ebene === 'ad' ? ZS_ADM : ZS_THEMA).map(([k, v]) => [k, v[0], v[1]]), () => thema, k => { thema = k; })); adBox.hidden = ebene !== 'ad'; artRow.hidden = ebene === 'ad'; };
+  const ebSeg = seg(Object.entries(ZS_EBENE), () => ebene, k => { if (k !== ebene) { ebene = k; thema = k === 'ad' ? 'vp' : 'sonst'; drawThema(); } });
+  adBox.append(el('label', {}, 'Ansprechpartner / Kontakt', kIn), el('div', { class: 'row' }, el('label', { style: 'flex:1' }, 'Ort', oIn), el('label', {}, 'Personen', aIn)), el('label', {}, 'Notiz', nIn));
   const artSel = el('select', { 'aria-label': 'Art' }, ...Object.entries(ZS_ART).map(([k, v]) => el('option', { value: k, text: v, selected: (m.art || 'ei') === k })));
-  const close = () => dlg.remove();
+  const close = () => dlg.remove(), artRow = el('label', {}, 'Art', artSel); drawThema();
   const ok = () => {
     const ms = new Date(sIn.value).getTime(); if (!tIn.value.trim() || !isFinite(ms)) { say('Bitte Titel und Beginn eintragen.', 3000); return; }
-    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art: artSel.value, thema, who: wIn.value.trim() };
+    const dur = mode === 'dur' ? Math.max(0, Math.round((+dh.value || 0) * 60 + (+dm.value || 0))) : 0, d = { title: tIn.value.trim(), start: new Date(ms).toISOString(), dur, art: ebene === 'ad' ? 'ei' : artSel.value, thema, who: wIn.value.trim(), kontakt: ebene === 'ad' ? kIn.value.trim() : '', ort: ebene === 'ad' ? oIn.value.trim() : '', anzahl: ebene === 'ad' ? aIn.value : '', notiz: ebene === 'ad' ? nIn.value.trim() : '' };
     if (isNew) st.items.push(Object.assign({ id: uid(), done: false, doneAt: '' }, d)); else Object.assign(m, d);
     close(); persist(); draw();
   };
   const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', {}, el('h3', { text: isNew ? 'Neuer Meilenstein' : 'Meilenstein ändern' }),
-    el('label', {}, 'Titel', tIn), el('label', {}, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Thema (bestimmt die Farbe)' }), themaSeg, el('label', {}, 'Art', artSel), el('label', {}, 'Zuständig', wIn),
+    el('label', {}, 'Titel', tIn), el('label', {}, 'Beginn', sIn), modeSeg, durRow, el('div', { class: 'hint', text: 'Ebene' }), ebSeg, el('div', { class: 'hint', text: 'Thema (bestimmt die Farbe)' }), themaBox, artRow, el('label', {}, 'Zuständig', wIn), adBox,
     el('div', { class: 'row', style: 'margin-top:12px' }, isNew ? null : el('button', { class: 'btn danger', type: 'button', text: 'Löschen', onclick: () => { st.items = st.items.filter(x => x !== m); close(); persist(); draw(); } }), el('button', { class: 'btn', type: 'button', style: 'margin-left:auto', text: 'Abbrechen', onclick: close }), el('button', { class: 'btn primary', type: 'button', text: 'Speichern', onclick: ok }))));
   dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); }); dlg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); ok(); } });
   document.body.append(dlg); tIn.focus();
 }
 
+function detail(it) {
+  const now = Date.now(), r = it.own, dur = it.end > it.start ? Math.round((it.end - it.start) / 60000) : 0, c = ZS_ALLE[it.thema][1];
+  const min = ms => { const m = Math.max(1, Math.round(Math.abs(ms) / 60000)); return m >= 90 ? Math.floor(m / 60) + ' h ' + (m % 60 ? m % 60 + ' min' : '') : m + ' min'; };
+  const status = it.done ? 'erledigt' : it.over ? 'überfällig seit ' + min(now - it.end) : it.start > now ? 'in ' + min(it.start - now) : 'läuft seit ' + min(now - it.start);
+  const row = (k, v) => v ? el('div', { class: 'zd-r' }, el('span', { class: 'zd-k', text: k }), el('span', { class: 'zd-v', text: String(v) })) : null;
+  const close = () => dlg.remove();
+  const dlg = el('div', { class: 'dlg', role: 'dialog', 'aria-modal': 'true' }, el('div', { class: 'zd', style: '--c:' + c }, el('h3', { text: it.title }),
+    row('Thema', ZS_ALLE[it.thema][0]), row('Ebene', ZS_EBENE[it.ebene]), it.ebene === 'ad' ? null : row('Art', ZS_ART[it.art]),
+    row('Beginn', new Date(it.start).toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr'), dur ? row('Dauer', Math.floor(dur / 60) ? Math.floor(dur / 60) + ' h ' + (dur % 60 ? dur % 60 + ' min' : '') : dur + ' min') : null,
+    row('Zuständig', it.who), row('Status', status), row('Ansprechpartner', r.kontakt), row('Ort', r.ort), row('Personen', r.anzahl), row('Notiz', r.notiz), row('Erledigt', r.doneAt ? hm(Date.parse(r.doneAt)) + ' Uhr' : ''),
+    el('div', { class: 'row', style: 'margin-top:12px' }, el('button', { class: 'btn', type: 'button', text: it.done ? 'Wieder offen' : 'Erledigt', onclick: () => { close(); toggle(it, !it.done); } }), el('button', { class: 'btn primary', type: 'button', text: 'Bearbeiten …', onclick: () => { close(); dialog(r); } }), el('button', { class: 'btn', type: 'button', style: 'margin-left:auto', text: 'Schließen', onclick: close }))));
+  dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); }); document.body.append(dlg);
+}
 function draw() {
   const host = $('#host'), now = Date.now(), w = { now, t0: now - st.past * 3600000, t1: now + st.future * 3600000 }, its = items(w), total = host.clientWidth; if (!total) return;
   const wide = total >= 760, NW = wide ? (document.body.classList.contains('big') ? 360 : 280) : 0, AW = Math.max(300, total - NW - 24), big = document.body.classList.contains('big'), LW = big ? 180 : 150, LH = big ? 66 : 52, pf = st.stretch && st.past > 0 ? 0.2 : (st.past > 0 ? st.past / (st.past + st.future) : 0);
@@ -131,25 +152,27 @@ function draw() {
   for (let t = Math.ceil(w.t0 / 3600000) * 3600000; t <= w.t1; t += 3600000) { const d = new Date(t); if (d.getHours() % stepH) continue; axis.append(el('div', { class: 'zs-tick', style: 'left:' + X(t).toFixed(0) + 'px' }, el('span', { text: pad(d.getHours()) + ':00' + (d.toDateString() === nowD ? '' : ' ' + d.toLocaleDateString('de-DE', { weekday: 'short' })) }))); }
   axis.append(el('div', { class: 'zs-line', style: 'top:' + axisY + 'px' }));
   lay.forEach(({ it, x, x2, left, side, lane }) => {
-    const c = ZS_THEMA[it.thema][1], top = side === 'u' ? axisY - 10 - (lane + 1) * LH + 4 : axisY + 12 + lane * LH + 4, cls = (it.done ? ' done' : '') + (it.over ? ' over' : '');
+    const c = ZS_ALLE[it.thema][1], top = side === 'u' ? axisY - 10 - (lane + 1) * LH + 4 : axisY + 12 + lane * LH + 4, cls = (it.done ? ' done' : '') + (it.over ? ' over' : '');
     if (x2 > x) axis.append(el('div', { class: 'zs-bar' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + (axisY - 6) + 'px;width:' + (x2 - x).toFixed(0) + 'px;background:' + c }));
     const ly = side === 'u' ? top + LH - 8 : axisY; axis.append(el('div', { class: 'zs-con' + cls, style: 'left:' + x.toFixed(0) + 'px;top:' + ly + 'px;height:' + Math.abs(side === 'u' ? axisY - ly : top - axisY) + 'px;background:' + c }));
-    const box = el('div', { class: 'zs-it' + cls, style: 'left:' + left.toFixed(0) + 'px;top:' + top + 'px;width:' + LW + 'px;height:' + (LH - 8) + 'px;--c:' + c, title: it.title + '\n' + ZS_THEMA[it.thema][0] + ' · ' + ZS_ART[it.art] + '\n' + hm(it.start) + (it.end > it.start ? ' bis ' + hm(it.end) : '') + (it.who ? '\nZuständig: ' + it.who : '') + '\nDoppelklick: ändern' },
+    const box = el('div', { class: 'zs-it' + cls + (it.ebene === 'ad' ? ' ad' : ''), style: 'left:' + left.toFixed(0) + 'px;top:' + top + 'px;width:' + LW + 'px;height:' + (LH - 8) + 'px;--c:' + c, title: it.title + '\n' + ZS_ALLE[it.thema][0] + (it.ebene === 'ad' ? '' : ' · ' + ZS_ART[it.art]) + '\n' + hm(it.start) + (it.end > it.start ? ' bis ' + hm(it.end) : '') + (it.who ? '\nZuständig: ' + it.who : '') + (it.det.kontakt ? '\nKontakt: ' + it.det.kontakt : '') + (it.det.ort ? '\nOrt: ' + it.det.ort : '') + (it.det.anzahl ? '\nPersonen: ' + it.det.anzahl : '') + (it.det.notiz ? '\n' + it.det.notiz : '') + '\nKlick: Details und bearbeiten' },
       el('div', { class: 'zs-t' }, el('input', { type: 'checkbox', checked: it.done, 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', { class: 'zs-tt', text: it.title })),
-      el('div', { class: 'zs-m', text: hm(it.start) + (it.end > it.start ? '–' + hm(it.end) : '') + (it.who ? ' · ' + it.who : '') }));
-    box.addEventListener('dblclick', () => dialog(it.own));
+      el('div', { class: 'zs-m', text: hm(it.start) + (it.end > it.start ? '–' + hm(it.end) : '') + (it.who ? ' · ' + it.who : '') + (it.det.ort ? ' · ' + it.det.ort : '') }));
+    box.style.cursor = 'pointer'; box.addEventListener('click', e => { if (e.target.tagName !== 'INPUT') detail(it); });
     box.addEventListener('contextmenu', e => { e.preventDefault(); showMenu(e.clientX, e.clientY, [{ label: 'Ändern…', onclick: () => dialog(it.own) }, { label: 'Löschen', onclick: () => { st.items = st.items.filter(x => x !== it.own); persist(); draw(); } }]); });
     axis.append(box);
   });
   axis.append(el('div', { class: 'zs-now', style: 'left:' + X(now).toFixed(0) + 'px', 'data-t': 'JETZT ' + hm(now) }));
   const sw = (k, mn, mx, lbl) => el('span', { class: 'zs-st' }, el('button', { type: 'button', 'aria-label': lbl + ' kürzer', text: '−', onclick: () => { st[k] = Math.max(mn, st[k] - 1); persist(); draw(); } }), el('b', { text: st[k] + ' h' }), el('button', { type: 'button', 'aria-label': lbl + ' länger', text: '+', onclick: () => { st[k] = Math.min(mx, st[k] + 1); persist(); draw(); } }));
-  const leg = el('span', { class: 'zs-leg' }, ...Object.entries(ZS_THEMA).map(([k, v]) => el('button', { type: 'button', class: 'zs-lg' + (st.hide[k] ? ' off' : ''), style: '--c:' + v[1], title: v[0] + ': ein- oder ausblenden', 'aria-pressed': String(!st.hide[k]), onclick: () => { if (st.hide[k]) delete st.hide[k]; else st.hide[k] = true; persist(); draw(); } }, el('i'), v[0])));
+  const lgb = (k, label, col) => el('button', { type: 'button', class: 'zs-lg' + (st.hide[k] ? ' off' : ''), style: '--c:' + col, title: label + ': ein- oder ausblenden', 'aria-pressed': String(!st.hide[k]), onclick: () => { if (st.hide[k]) delete st.hide[k]; else st.hide[k] = true; persist(); draw(); } }, el('i'), label);
+  const isAd = st.ebene === 'ad', sw2 = el('button', { type: 'button', class: 'zs-sw', role: 'switch', 'aria-checked': String(isAd), 'aria-label': 'Ebene: operativ-taktisch oder administrativ-organisatorisch', title: 'Ebene umschalten', onclick: () => { st.ebene = isAd ? 'ta' : 'ad'; persist(); draw(); } }, el('span', { class: isAd ? '' : 'on', text: 'Operativ-taktisch' }), el('span', { class: 'tr' }), el('span', { class: isAd ? 'on' : '', text: 'Administrativ-organisatorisch' }));
+  const leg = el('span', { class: 'zs-leg' }, sw2, ...Object.entries(isAd ? ZS_ADM : ZS_THEMA).map(([k, v]) => lgb(k, v[0], v[1])));
   const ctl = el('div', { class: 'zs-ctl' }, el('span', { class: 'zs-g' }, 'Rückblick', sw('past', 0, 24, 'Rückblick')), el('span', { class: 'zs-g' }, 'Ausblick', sw('future', 1, 72, 'Ausblick')),
     ...[1, 2, 6, 12, 24].map(h => el('button', { type: 'button', class: 'zs-pill' + (st.future === h ? ' on' : ''), text: h + ' h', title: 'Ausblick ' + h + ' Stunden', onclick: () => { st.future = h; persist(); draw(); } })),
     el('button', { type: 'button', class: 'zs-pill' + (!st.stretch ? ' on' : ''), text: 'linear', onclick: () => { st.stretch = false; persist(); draw(); } }), el('button', { type: 'button', class: 'zs-pill' + (st.stretch ? ' on' : ''), text: 'Zukunft gedehnt', onclick: () => { st.stretch = true; persist(); draw(); } }),
     leg, el('button', { type: 'button', class: 'zs-add', text: '+ Meilenstein', onclick: () => dialog() }));
   const open = its.filter(i => !i.done).sort((a, b) => (a.over === b.over ? a.start - b.start : a.over ? -1 : 1)).slice(0, big ? 8 : 6);
-  const nrow = it => el('label', { class: 'zs-nr' + (it.over ? ' over' : ''), style: '--c:' + ZS_THEMA[it.thema][1] }, el('input', { type: 'checkbox', 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', {}, el('b', { text: it.title }), el('small', { text: hm(it.start) + ' · ' + (it.start <= now ? 'seit ' + Math.max(1, Math.round((now - it.start) / 60000)) + ' min' : 'in ' + Math.round((it.start - now) / 60000) + ' min') })));
+  const nrow = it => el('label', { class: 'zs-nr' + (it.over ? ' over' : ''), style: '--c:' + ZS_ALLE[it.thema][1] }, el('input', { type: 'checkbox', 'aria-label': 'Erledigt: ' + it.title, onchange: e => toggle(it, e.target.checked) }), el('span', {}, el('b', { text: it.title }), el('small', { text: hm(it.start) + ' · ' + (it.start <= now ? 'seit ' + Math.max(1, Math.round((now - it.start) / 60000)) + ' min' : 'in ' + Math.round((it.start - now) / 60000) + ' min') })));
   const next = wide ? el('div', { class: 'zs-next' }, el('div', { class: 'zs-nh', text: 'ALS NÄCHSTES' }), ...(open.length ? open.map(nrow) : [el('div', { class: 'hint', text: st.items.length ? 'Alles erledigt.' : 'Noch kein Meilenstein. Mit „+ Meilenstein“ anlegen.' })])) : null;
   const scroller = el('div', { class: 'zs-scroll' }, axis), keep = host.querySelector('.zs-scroll'), sy = keep ? keep.scrollTop : 0;
   host.replaceChildren(el('div', { class: 'zs-main' }, ctl, scroller), next); scroller.scrollTop = sy;
@@ -159,13 +182,14 @@ function draw() {
 const clock = () => { $('#clock').textContent = new Date().toLocaleString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
 $('#bExp').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(st, null, 1)], { type: 'application/json' })), download: 'zeitstrahl-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json' }); document.body.append(a); a.click(); a.remove(); say('Zeitstrahl gesichert.'); };
 $('#bImp').onclick = () => $('#fImp').click();
-$('#fImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d || !Array.isArray(d.items)) throw new Error('kein Zeitstrahl'); st = Object.assign(fresh(), d); if (!st.hide) st.hide = {}; persist(); draw(); say('Geladen: ' + st.items.length + ' Meilensteine.'); }).catch(() => say('Die Datei ist kein Zeitstrahl.', 3500)); e.target.value = ''; };
+$('#fImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d || !Array.isArray(d.items)) throw new Error('kein Zeitstrahl'); st = Object.assign(fresh(), d); if (!st.hide) st.hide = {}; if (st.ebene !== 'ad') st.ebene = 'ta'; persist(); draw(); say('Geladen: ' + st.items.length + ' Meilensteine.'); }).catch(() => say('Die Datei ist kein Zeitstrahl.', 3500)); e.target.value = ''; };
 $('#bBig').onclick = () => { document.body.classList.toggle('big'); try { localStorage.setItem(KEY + '-big', document.body.classList.contains('big') ? '1' : '0'); } catch (x) { /* egal */ } draw(); };
 $('#bFull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => say('Vollbild nicht möglich, bitte F11 drücken.', 3000)); };
 const setTheme = d => { document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); $('#bTheme').textContent = d ? 'Hell' : 'Dunkel'; try { localStorage.setItem(KEY + '-dark', d ? '1' : '0'); } catch (x) { /* egal */ } };
 $('#bTheme').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
 let dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches, big = false; try { const a = localStorage.getItem(KEY + '-dark'); if (a != null) dark = a === '1'; big = localStorage.getItem(KEY + '-big') === '1'; } catch (e) { /* egal */ }
 setTheme(dark); document.body.classList.toggle('big', big);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.querySelector('.dlg'); if (d) d.remove(); } });
 window.addEventListener('resize', () => { clearTimeout(window.__rt); window.__rt = setTimeout(draw, 120); });
 window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { st = Object.assign(fresh(), JSON.parse(e.newValue)); draw(); } catch (x) { /* egal */ } } });
 setInterval(clock, 1000); setInterval(() => { if (!document.hidden && !document.querySelector('.dlg')) draw(); }, 20000); clock(); draw();
