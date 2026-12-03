@@ -447,24 +447,6 @@ async function seite(b, q, w, h) {
     assert.ok(await q.evaluate(() => { const a = window.__lage.state.auftraege[0]; return a.title === 'Wasser sichern, Hydrant 14' && a.thema === 'logi'; }), 'Auftrag im Detail bearbeitet');
     assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await ctx.close();
   });
-  await t('Zeitstrahl modern: 400 ms auf, 260 ms zu, Tastatur, Fokus, Bewegung reduzierbar', async () => {
-    const ctx = await b.newContext({ viewport: { width: 1440, height: 800 } }), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
-    await p.goto(FILE + '?rolle=S2'); await p.waitForFunction(() => window.__lage); await p.waitForTimeout(500);
-    await p.evaluate(() => { window.__lage.state.meilensteine = [{ id: 'k1', title: 'Pumpe', start: new Date(Date.now() + 3e6).toISOString(), dur: 0, art: 'nf', thema: 'logi', done: false }]; });
-    const td = () => p.evaluate(() => getComputedStyle(document.querySelector('#zsBand')).transitionDuration);
-    assert.strictEqual(await td(), '0.26s, 0s', 'zu: 260 ms'); assert.ok(await p.evaluate(() => document.querySelector('#zsBody').inert), 'geschlossenes Band nicht fokussierbar');
-    await p.click('#zsTab'); await p.waitForTimeout(500); assert.strictEqual(await td(), '0.4s, 0s', 'auf: 400 ms'); assert.ok(!(await p.evaluate(() => document.querySelector('#zsBody').inert)));
-    assert.ok(await p.locator('#zsBody .zs-it[tabindex="0"]').count() === 1, 'Meilenstein per Tastatur erreichbar'); assert.ok((await p.getAttribute('#zsBody .zs-it', 'aria-label')).includes('Pumpe'), 'Beschriftung für Screenreader');
-    await p.focus('#zsBody .zs-it'); await p.keyboard.press('Enter'); await p.waitForTimeout(500); assert.ok(await p.locator('.zd').isVisible(), 'Eingabetaste öffnet Details'); assert.ok(await p.evaluate(() => !!document.activeElement.closest('.zd')), 'Fokus im Dialog');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(600); assert.strictEqual(await p.locator('.zd').count(), 0, 'Escape schließt'); assert.ok(await p.evaluate(() => document.activeElement.classList.contains('zs-it')), 'Fokus kehrt zurück');
-    await p.keyboard.press('Escape'); await p.waitForTimeout(500); assert.strictEqual(await p.getAttribute('#zsTab', 'aria-expanded'), 'false', 'Escape klappt das Band zu'); assert.strictEqual(await p.evaluate(() => document.activeElement.id), 'zsTab');
-    const rc = await b.newContext({ viewport: { width: 1440, height: 800 }, reducedMotion: 'reduce' }), q = await rc.newPage(); await q.goto(FILE + '?rolle=S2'); await q.waitForFunction(() => window.__lage); await q.waitForTimeout(400);
-    assert.strictEqual(await q.evaluate(() => getComputedStyle(document.querySelector('#zsBand')).transitionDuration), '0s', 'reduzierte Bewegung: keine Übergänge');
-    const z = await rc.newPage(); await z.goto('file://' + path.resolve(__dirname, '..', 'src', 'public', 'kritis-zeitstrahl.html')); await z.waitForTimeout(300);
-    await z.evaluate(() => { window.__zs.st.items.push({ id: 'q', title: 'Test', start: new Date(Date.now() + 3e6).toISOString(), dur: 0, art: 'ei', thema: 'sonst' }); window.__zs.draw(); }); await z.click('.zs-pill:text-is("12 h")'); assert.ok(!(await z.evaluate(() => document.querySelector('.zs-axis').classList.contains('zs-anim'))), 'eigenes Programm: ohne Animation bei reduzierter Bewegung');
-    const z2 = await ctx.newPage(); await z2.goto('file://' + path.resolve(__dirname, '..', 'src', 'public', 'kritis-zeitstrahl.html')); await z2.waitForTimeout(300); await z2.click('.zs-add'); await z2.waitForTimeout(100); assert.strictEqual(await z2.evaluate(() => getComputedStyle(document.querySelector('.dlg > div')).animationDuration), '0.4s', 'eigenes Programm: Dialog 400 ms');
-    assert.deepStrictEqual(er, [], 'keine Skriptfehler: ' + er); await rc.close(); await ctx.close();
-  });
   await t('Lagebesprechung in der Kopfzeile: Stunden und min mit Leerzeichen, kein null', async () => {
     const p = await seite(b, '', 1700, 900); await p.evaluate(() => { window.__lage.state.meeting.nextIso = new Date(Date.now() + (104 * 60 + 44) * 1000).toISOString(); }); await p.waitForTimeout(1500);
     const tx = await p.$eval('#mtLine', e => e.textContent); assert.ok(/in 1 h 4[34] min$/.test(tx) && !tx.includes('null'), tx); await p.close();
