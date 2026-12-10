@@ -18,6 +18,7 @@ const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 function config(env) {
   const num = (k, d) => { const v = Number(env[k]); return Number.isFinite(v) && v > 0 ? v : d; };
@@ -26,9 +27,10 @@ function config(env) {
     maxBody: num('MAX_BODY', 12 * 1024 * 1024), maxRooms: num('MAX_ROOMS', 500), maxOps: num('MAX_OPS', 4000),
     ratePerMin: num('RATE_PER_MIN', 600), failPerMin: num('FAIL_PER_MIN', 10), expireDays: num('EXPIRE_DAYS', 60),
     maxWait: num('MAX_WAIT', 25), allowOrigins: (env.ALLOW_ORIGINS || 'https://flametan.github.io').split(',').map(s => s.trim()).filter(Boolean),
-    trustProxy: env.TRUST_PROXY === '1'
+    trustProxy: env.TRUST_PROXY === '1', staticDir: env.STATIC_DIR || ''
   };
 }
+const PAGES = { '/': 'kritis-lage-einzeldatei.html', '/lage': 'kritis-lage-einzeldatei.html', '/zeitstrahl': 'kritis-zeitstrahl.html' };
 const ID_RE = /^[a-f0-9]{32}$/, TOKEN_RE = /^[A-Za-z0-9_-]{32,128}$/;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const eqHex = (a, b) => { try { return crypto.timingSafeEqual(Buffer.from(a, 'hex'), Buffer.from(b, 'hex')); } catch (e) { return false; } };
@@ -79,6 +81,13 @@ function createServer(cfg) {
     const url = new URL(req.url, 'http://x');
     if (req.method === 'OPTIONS') return send(req, res, 204);
     if (url.pathname === '/health') return send(req, res, 200, 'ok');
+    if (cfg.staticDir && req.method === 'GET' && PAGES[url.pathname]) {
+      const f = path.join(cfg.staticDir, PAGES[url.pathname]);
+      let buf; try { buf = await fs.promises.readFile(f); } catch (e) { return send(req, res, 404, { error: 'Seite nicht vorhanden' }); }
+      const gz = /\bgzip\b/.test(String(req.headers['accept-encoding'] || '')), h = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' };
+      if (gz) { h['Content-Encoding'] = 'gzip'; buf = zlib.gzipSync(buf); }
+      res.writeHead(200, h); return res.end(buf);
+    }
     const m = /^\/v1\/room\/([a-f0-9]{32})(\/ops|\/snapshot|\/readtoken)?$/.exec(url.pathname);
     if (!m) return send(req, res, 404, { error: 'nicht gefunden' });
     if (limited(req, false)) return send(req, res, 429, { error: 'zu viele Anfragen' });

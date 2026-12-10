@@ -59,3 +59,10 @@ test('Lesetoken beim Anlegen mitgeben', async () => {
   const s = await start(), RT = 'Q'.repeat(40); await s.call('PUT', `/v1/room/${ID}/snapshot`, { seq: 0, data: 'S', readToken: RT });
   const g = await (await s.call('GET', `/v1/room/${ID}/ops?since=0`, null, RT)).json(); assert.strictEqual(g.snapshot, 'S'); await s.close();
 });
+test('Seite wird vom Server ausgeliefert, wenn STATIC_DIR gesetzt ist', async () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'site-')); fs.writeFileSync(path.join(d, 'kritis-lage-einzeldatei.html'), '<h1>Lage</h1>'); fs.writeFileSync(path.join(d, 'kritis-zeitstrahl.html'), '<h1>Zeit</h1>');
+  const s = await start({ STATIC_DIR: d }); const a = await fetch(s.base + '/'), b = await fetch(s.base + '/zeitstrahl');
+  assert.strictEqual(a.status, 200); assert.ok((await a.text()).includes('Lage')); assert.ok((await b.text()).includes('Zeit')); assert.ok(/text\/html/.test(a.headers.get('content-type')));
+  assert.strictEqual((await fetch(s.base + '/../server.js')).status, 404); await s.close();
+  const o = await start(); assert.strictEqual((await fetch(o.base + '/')).status, 404, 'ohne STATIC_DIR keine Seite'); await o.close();
+});

@@ -26,6 +26,17 @@ Die Kopfzeile `X-Sync-Token` ist bei jedem Aufruf nötig. Der Server speichert n
 `MAX_BODY` (12 MiB), `MAX_ROOMS` (500), `MAX_OPS` (4000), `RATE_PER_MIN` (600), `FAIL_PER_MIN` (10), `EXPIRE_DAYS` (60), `MAX_WAIT` (25),
 `TRUST_PROXY` (`1` hinter einem Tunnel, damit die echte IP für die Begrenzung zählt).
 
+## Seite über den Server ausliefern (wenn github.io gesperrt ist)
+Mit `STATIC_DIR` liefert der Server die Seite selbst aus, unter derselben Adresse wie der Sync-Dienst. Dann braucht es kein GitHub Pages.
+Erreichbar sind nur diese drei Pfade: `/` und `/lage` (Lagekarte als Einzeldatei) sowie `/zeitstrahl` (eigener Zeitstrahl). `ALLOW_ORIGINS` muss dafür nicht angepasst werden, die Seite spricht den Server von derselben Adresse an.
+```
+sudo docker run -d --name lagekarte-sync --restart unless-stopped \
+  -p 127.0.0.1:8788:8788 -v /home/umbrel/lagekarte-sync-data:/data \
+  -v /home/umbrel/LAGEkarte/src/public:/site:ro -e STATIC_DIR=/site \
+  -e TRUST_PROXY=1 -e ALLOW_ORIGINS=https://flametan.github.io lagekarte-sync
+```
+Danach die Lagekarte unter `https://<adresse-des-servers>/` öffnen. Nach einem `git pull` genügt ein Neuladen der Seite, der Container muss nicht neu gebaut werden.
+
 ## Auf dem Umbrel starten (eigener Container)
 ```
 cd ~ && git clone https://github.com/Flametan/LAGEkarte.git
